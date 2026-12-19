@@ -988,6 +988,495 @@ textarea.input {
   font-weight: 800;
 }
 
+/* ---------------- 1. 은사 발견 ---------------- */
+.gift-intro .gift-intro-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 10px 0 10px;
+  word-break: keep-all;
+}
+
+.gift-intro-lead {
+  margin: 0 0 4px;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.gift-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.gift-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gift-tag strong {
+  color: var(--accent);
+}
+
+.gift-guide {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  display: grid;
+  gap: 6px;
+  word-break: keep-all;
+}
+
+.gift-guide strong {
+  color: var(--ink);
+}
+
+.gift-legend {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.gift-count {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.gift-tip {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.gift-q-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 880px) {
+  .gift-q-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gift-q {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 14px 16px;
+}
+
+.gift-q-text {
+  margin: 0 0 12px;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.gift-q-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+.gift-opts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .gift-opts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.gift-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gift-opt:hover {
+  border-color: var(--accent);
+}
+
+.gift-opt:active {
+  transform: scale(0.96);
+}
+
+.gift-opt.is-unknown {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  gap: 6px;
+  min-height: 46px;
+}
+
+@media (min-width: 720px) {
+  .gift-opt.is-unknown {
+    grid-column: auto;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 58px;
+  }
+}
+
+.gift-opt-num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.gift-opt.is-unknown .gift-opt-num {
+  font-size: 0.98rem;
+}
+
+.gift-opt-lbl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.gift-opt.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #FFFDF9;
+  box-shadow: 0 6px 16px rgba(217, 105, 43, 0.25);
+}
+
+.gift-opt.is-selected .gift-opt-lbl {
+  color: rgba(255, 253, 249, 0.92);
+}
+
+.gift-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.gift-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+
+.gift-block:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.gift-subhead {
+  margin: 0 0 10px;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.gift-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.gift-tie {
+  margin-top: 14px;
+}
+
+.gift-tie label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.gift-top-gift {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+
+.gift-top-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.gift-top-name {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.28rem;
+  font-weight: 400;
+}
+
+.gift-top-score {
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+
+.gift-top-desc {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.gift-top-use {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+}
+
+.gift-top-use strong {
+  color: var(--sage);
+  margin-right: 4px;
+}
+
+.gift-score-track {
+  height: 10px;
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.gift-score-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink-soft);
+  opacity: 0.45;
+}
+
+.gift-score-fill.is-strong {
+  background: var(--sage);
+  opacity: 1;
+}
+
+.gift-person {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.gift-person-name {
+  margin: 0 0 6px;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.gift-person p {
+  word-break: keep-all;
+}
+
+.gift-person-meta {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.gift-person-meta strong {
+  color: var(--sage);
+  margin-right: 6px;
+}
+
+.gift-bars {
+  display: grid;
+  gap: 8px;
+}
+
+.gift-bar-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.gift-bar-track {
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.gift-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink-soft);
+  opacity: 0.4;
+}
+
+.gift-bar-fill.is-strong {
+  background: var(--sage);
+  opacity: 1;
+}
+
+.gift-bar-val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.gift-disclaimer {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.gift-share-list {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.gift-summary {
+  display: none;
+  margin: 12px 0 4px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--sage-soft));
+  border: 1px solid var(--border);
+}
+
+.gift-sum-title {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.gift-sum-headline {
+  font-weight: 800;
+  font-size: 1.02rem;
+  margin-bottom: 8px;
+  word-break: keep-all;
+}
+
+.gift-sum-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.gift-sum-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.gift-sum-chip strong {
+  color: var(--accent);
+}
+
+.gift-sum-desc {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+.gift-sum-extra {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  display: grid;
+  gap: 2px;
+  word-break: keep-all;
+}
+
+.gift-card-type {
+  margin: -2px 0 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.gift-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.mini-card p.gift-card-person {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+
 select.input {
   width: 100%;
   min-width: 0;
@@ -1015,33 +1504,24 @@ select.input {
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="quiz" type="button">🔮 2027 심리테스트</button>
+    <button class="tab-btn active" data-tab="quiz" type="button">🎁 은사 발견</button>
     <button class="tab-btn" data-tab="res" type="button">✍️ 2027 다짐 카드</button>
     <button class="tab-btn" data-tab="talk" type="button">⚖️ 밸런스 &amp; 나눔</button>
     <button class="tab-btn" data-tab="wheel" type="button">🎡 발표 순서 룰렛</button>
     <button class="tab-btn" data-tab="liar" type="button">🕵️ 라이어 게임</button>
   </nav>
 
-  <!-- 1. 2027 심리테스트 -->
+  <!-- 1. 은사 발견 -->
   <section class="panel active" id="panel-quiz">
-    <div class="card" id="quiz-stage"></div>
+    <div class="card" id="gift-stage"></div>
     <div class="card">
       <div class="section-head">
-        <h2>우리 다락방 2027 유형 보드</h2>
-        <div class="row-actions">
-          <button class="btn secondary" id="quiz-import-btn" type="button">📋 카톡 결과 붙여넣기</button>
-          <span class="pill sage" id="quiz-board-count">0명 참여</span>
-        </div>
+        <h2>🌿 다락방 은사 보드</h2>
+        <span class="pill sage" id="gift-board-count">0명 참여</span>
       </div>
-      <p style="margin:0 0 8px;color:var(--ink-soft);">각자 폰에서 테스트 후 공유한 텍스트를 붙여넣거나, 한 화면에서 순서대로 등록해 보세요.</p>
-      <div id="quiz-team-summary" style="display:none;margin:12px 0;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--accent-soft),var(--sage-soft));border:1px solid var(--border);"></div>
-      <div id="quiz-import-box" style="display:none;margin:12px 0;">
-        <div class="row-actions">
-          <input class="input" id="quiz-import-text" placeholder="순원이 카톡에 보낸 결과 문구를 붙여넣으세요">
-          <button class="btn sage" id="quiz-import-save" type="button">보드에 추가</button>
-        </div>
-      </div>
-      <div class="board-grid" id="quiz-board"></div>
+      <p style="margin:0 0 8px;color:var(--ink-soft);">각자 폰에서 검사를 마치고 <strong>보드에 등록하기</strong>를 누르면 <strong>이름 · 상위 3개 은사 · 닮은 성경 인물</strong>이 여기에 모여요.</p>
+      <div id="gift-team-summary" class="gift-summary"></div>
+      <div class="board-grid" id="gift-board"></div>
     </div>
   </section>
 
@@ -1200,105 +1680,43 @@ select.input {
 </div>
 
 <script>
-const QUIZ_QUESTIONS = [
-  {
-    q: "2027년 1월 1일 아침, 눈 뜨자마자 가장 먼저 할 것 같은 행동은?",
-    opts: [
-      { text: "올해 목표 리스트 노트에 쫙 적어 내려가기", type: "fire" },
-      { text: "따뜻한 차 마시며 감사 기도부터 조용히 드리기", type: "garden" },
-      { text: "가족·순원들에게 새해 첫 밈/응원 톡 보내기", type: "spark" },
-      { text: "일단 이불 속에서 올해 첫 계획을 천천히 다지기", type: "anchor" }
-    ]
-  },
-  {
-    q: "다락방에서 갑자기 주말 번개 모임을 정한다면 나의 포지션은?",
-    opts: [
-      { text: "시간·장소·예약까지 10분 만에 정리해 올린다", type: "fire" },
-      { text: "못 오는 순원이 마음 쓰이지 않게 먼저 챙긴다", type: "garden" },
-      { text: "여기 핫플 있다고 링크 5개와 드립을 투척한다", type: "spark" },
-      { text: "언제든 정해진 시간에 정확히 나타나 자리를 지킨다", type: "anchor" }
-    ]
-  },
-  {
-    q: "2026년을 돌아봤을 때 가장 뿌듯했던 순간은?",
-    opts: [
-      { text: "미뤄뒀던 도전을 결국 끝까지 해냈을 때", type: "fire" },
-      { text: "누군가 내 이야기 듣고 위로받았다고 말해줬을 때", type: "garden" },
-      { text: "별거 아닌 일상에서 다 같이 배꼽 잡고 웃었을 때", type: "spark" },
-      { text: "흔들릴 뻔한 순간에도 내 루틴을 지켜냈을 때", type: "anchor" }
-    ]
-  },
-  {
-    q: "갑자기 나에게 아무 일정 없는 토요일 오후 4시간이 생겼다!",
-    opts: [
-      { text: "평소 배우고 싶던 운동이나 공부를 바로 시작한다", type: "fire" },
-      { text: "조용한 카페에서 책 읽고 일기 쓰며 충전한다", type: "garden" },
-      { text: "근처 맛집이나 새 전시 찾아 바로 나가본다", type: "spark" },
-      { text: "밀린 집안일 싹 정리하고 맛있는 거 먹으며 쉰다", type: "anchor" }
-    ]
-  },
-  {
-    q: "2027년, 하나님이 나에게 딱 한 가지 선물을 주신다면?",
-    opts: [
-      { text: "지치지 않는 실행력과 돌파하는 담대함", type: "fire" },
-      { text: "사람의 마음을 깊이 품는 넓은 사랑과 평안", type: "garden" },
-      { text: "어디서든 길을 찾는 유연한 지혜와 유머", type: "spark" },
-      { text: "어떤 상황에도 흔들리지 않는 단단한 중심", type: "anchor" }
-    ]
-  },
-  {
-    q: "오늘 집들이에서 내가 제일 기대하고 있는 시간은?",
-    opts: [
-      { text: "새해 계획이랑 각자 인생 목표 듣는 시간", type: "fire" },
-      { text: "서로 근황 나누며 마음 깊이 이야기하는 시간", type: "garden" },
-      { text: "게임하고 웃고 떠들면서 맛있는 거 먹는 시간", type: "spark" },
-      { text: "편안한 공간에서 오랜만에 얼굴 보고 쉬는 시간", type: "anchor" }
-    ]
-  }
-];
-
-const QUIZ_RESULTS = {
-  fire: {
-    badge: "🔥 불꽃 개척자 · 베드로형",
-    sub: "2027년, 생각보다 발이 먼저 움직이는 실행의 아이콘",
-    bibleBio: "성경 속 베드로는: 예수님 제자 중 가장 먼저 물 위로 발을 내디딜 만큼 열정과 추진력이 넘치던 맏형이에요. 가끔 앞서가다 실수도 하지만 결국 가장 먼저 길을 여는 행동파입니다.",
-    desc: "올해 마음에 품은 비전이나 다짐이 있다면 가장 먼저 첫 삽을 뜨는 타입이에요. 다락방에서도 '일단 해보자!' 하며 모두를 앞으로 이끌어 주는 에너지가 넘칩니다.",
-    mate: "⚓ 다니엘형 (브레이크와 균형을 잡아주는 최고의 파트너!)",
-    caution: "열정이 앞서서 혼자 너무 빨리 달리다 지치지 않도록, 2027년엔 중간 쉼표도 꼭 챙기기!",
-    keywords: ["#실행력만렙", "#2027선발대", "#비전추진기"],
-    verse: "너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라 (잠 16:3)"
-  },
-  garden: {
-    badge: "🌿 평안의 정원사 · 바나바형",
-    sub: "곁에 있기만 해도 마음이 놓이는 따뜻한 중보자",
-    bibleBio: "성경 속 바나바는: 이름 뜻 자체가 '위로의 아들'인 초대교회 인물이에요. 아무도 믿어주지 않던 바울을 끝까지 감싸고 세워주며 곁을 지켜준 최고의 격려자입니다.",
-    desc: "말의 온도, 표정의 작은 변화까지 세심하게 살피는 사람이에요. 2027년 다락방 모임이 지친 이들에게 쉼표가 되도록 온기를 채워 주는 보석 같은 역할입니다.",
-    mate: "🔥 베드로형 (따뜻한 응원이 만나면 추진력 200% 시너지!)",
-    caution: "남 챙기느라 정작 내 마음 돌보는 걸 미루기 쉬워요. 내 필요도 솔직하게 나누기!",
-    keywords: ["#다락방힐러", "#깊은경청", "#따뜻한온기"],
-    verse: "평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 (요 14:27)"
-  },
-  spark: {
-    badge: "💡 유쾌한 스파크 · 다윗형",
-    sub: "어색한 공기마저 웃음으로 바꾸는 아이디어 뱅크",
-    bibleBio: "성경 속 다윗은: 악기를 연주하고 시를 쓰며 온몸으로 기쁨을 표현하던 감성 충만 인물이에요. 거인 골리앗 앞에서도 남다른 시선과 유쾌한 담대함으로 판을 뒤집은 주인공입니다.",
-    desc: "새로운 시도와 즐거운 순간을 누구보다 잘 발견해요. 2027년에는 일상의 소소한 기쁨을 발견해 주변 사람들에게 전염시키는 해가 될 거예요!",
-    mate: "🌿 바나바형 (아이디어에 따뜻한 실행력을 붙여주는 찰떡궁합!)",
-    caution: "흥미로운 게 많아서 시작은 여러 개 하는데 마무리가 흐지부지되지 않게 딱 한 가지만 끝까지!",
-    keywords: ["#분위기메이커", "#신선한시선", "#기쁨전도사"],
-    verse: "항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 (살전 5:16-18)"
-  },
-  anchor: {
-    badge: "⚓ 든든한 버팀목 · 다니엘형",
-    sub: "시간이 갈수록 진가가 드러나는 변치 않는 동역자",
-    bibleBio: "성경 속 다니엘은: 낯선 나라에서 왕과 환경이 여러 번 바뀌어도 하루 세 번 기도하던 자리를 묵묵히 지킨 인물이에요. 화려한 말보다 흔들리지 않는 성실함으로 끝까지 신뢰를 얻었습니다.",
-    desc: "화려한 말보다 꾸준한 자리 지킴으로 신뢰를 쌓는 타입이에요. 2027년 어떤 파도가 와도 다락방의 중심을 묵묵히 잡아주는 가장 든든한 기둥입니다.",
-    mate: "💡 다윗형 (묵묵한 내 일상에 유쾌한 활력을 불어넣어 주는 짝꿍!)",
-    caution: "속마음을 혼자 꾹 담아두는 편이라 가끔은 '나 요즘 힘들어' 하고 가볍게 털어놓아도 괜찮아요!",
-    keywords: ["#흔들리지않음", "#꾸준함의힘", "#신뢰100%"],
-    verse: "오직 여호와를 앙망하는 자는 새 힘을 얻으리니 (사 40:31)"
-  }
-};
+/* 은사 발견 검사 데이터 (36문항 · 12가지 은사 · 닮은 성경 인물 · 조합 유형) */
+const GIFT_G=[
+['가르침','말씀과 지식을 이해하기 쉽게 전달함','성경공부, 교육, 콘텐츠 제작','말씀을 이해하고 전달하며'],
+['권면','사람을 격려하고 성장하도록 도움','멘토링, 일대일 양육','용기와 성장을 북돋우며'],
+['섬김','필요한 일을 발견하고 실제적으로 도움','봉사, 행사 지원','필요한 일을 기꺼이 감당하며'],
+['구제','물질과 자원을 기쁘게 나눔','후원, 나눔, 선교 지원','자원을 나누며'],
+['긍휼','상처받은 사람을 이해하고 돌봄','심방, 돌봄, 경청','아픔에 공감하며'],
+['리더십','공동체에 방향을 제시하고 사람을 이끎','팀 리딩, 공동체 기획','사람들을 이끌며'],
+['행정','사람과 자원을 체계적으로 운영함','재정, 기획, 운영','공동체의 질서를 세우며'],
+['믿음','어려움 속에서도 하나님의 인도하심을 신뢰함','기도, 개척, 선교','하나님을 신뢰하며'],
+['전도','복음을 전하고 하나님께 인도함','전도, 선교, 간증','복음을 전하며'],
+['목양','한 영혼의 신앙 성장을 지속적으로 돌봄','신앙 양육, 소그룹','신앙의 성장을 돌보며'],
+['분별','말씀에 비추어 올바른 방향을 살핌','말씀 연구, 의사결정 지원','진리와 방향을 분별하며'],
+['환대','사람들이 환영받고 소속감을 느끼도록 도움','새가족 환영, 교제 모임','사람을 따뜻하게 맞이하며']];
+const GIFT_Q=[
+'다른 사람이 어려워하는 말씀이나 개념을 이해하기 쉽게 설명하는 것을 좋아한다.','낙심한 사람에게 용기와 동기를 불어넣어 주는 편이다.','누가 시키지 않아도 필요한 일이 보이면 자연스럽게 돕는다.','내가 가진 물질이나 자원을 다른 사람과 나눌 때 기쁨을 느낀다.','힘들어하는 사람의 이야기를 듣고 그 곁에 있어 주고 싶다.','공동체의 목표를 세우고 사람들을 이끄는 역할을 맡는 편이다.','일정과 역할을 체계적으로 정리하는 일을 잘한다.','앞이 보이지 않는 상황에서도 하나님을 신뢰하며 나아간 경험이 있다.','신앙이 없는 사람에게 복음을 전하고 싶은 마음이 자주 든다.','한 사람의 신앙이 지속적으로 성장하도록 돕는 것에 관심이 많다.','신앙적인 가르침을 들을 때 성경에 비추어 생각하는 편이다.','처음 온 사람이 어색하지 않도록 먼저 다가가는 편이다.',
+'새롭게 배운 말씀이나 지식을 다른 사람에게 전달하고 싶어진다.','다른 사람의 가능성을 발견하고 말로 표현해 주는 편이다.','드러나지 않는 봉사도 공동체에 도움이 된다면 기쁘게 할 수 있다.','도움이 필요한 사람이나 사역을 위해 자발적으로 후원하는 편이다.','소외되거나 상처받은 사람에게 특별히 마음이 쓰인다.','사람들이 함께 나아갈 방향을 제시하는 일에 보람을 느낀다.','여러 사람이 함께하는 일에서 효율적인 운영 방법을 잘 찾아낸다.','어려움 속에서도 하나님의 인도하심을 신뢰하도록 주변 사람을 격려한다.','다른 사람과 자연스럽게 신앙에 관한 대화를 나누는 것을 좋아한다.','사람들의 신앙적 고민과 변화에 꾸준히 관심을 가진다.','공동체의 결정이 성경적 가치에 부합하는지 살펴보는 편이다.','여러 사람이 편안하게 교제할 수 있는 자리를 마련하는 것을 좋아한다.',
+'다른 사람들이 말씀을 더 잘 이해했을 때 큰 보람을 느낀다.','사람들이 좌절을 극복하고 다시 도전하도록 격려해 준 경험이 있다.','말로 위로하는 것뿐 아니라 실제적인 도움을 행동으로 제공하는 편이다.','나눔을 실천하기 위해 내 소비나 자원 사용의 우선순위를 조정할 수 있다.','어려움에 처한 사람의 필요를 세심하게 살피고 돌보는 편이다.','공동체에 필요한 변화가 있다면 책임을 맡아서 추진할 수 있다.','복잡한 일을 단계별로 나누고 필요한 자원을 배치하는 것을 잘한다.','현실적으로 어려운 상황에서도 하나님을 의지하여 새로운 시도를 해 본 적이 있다.','누군가 하나님을 알아가는 과정에 함께할 때 큰 기쁨을 느낀다.','한 사람과 지속적으로 교제하며 신앙생활을 돕는 일에 보람을 느낀다.','설득력 있는 말이라도 사실과 성경적 근거를 확인하려 한다.','낯선 사람도 환영받고 있다는 느낌을 받을 수 있도록 배려한다.'];
+const GIFT_P=[
+['바울',[7,8,0],'복음을 전하고 교회에 진리를 가르치는 일에 헌신했다.','사도행전 20:20~24'],
+['바나바',[1,3,8,9],'소외된 사람을 받아들이고 동역자의 가능성을 발견하며 복음 사역에 함께했다.','사도행전 9:26~27, 11:22~26'],
+['느헤미야',[5,6,7],'하나님을 의지하며 공동체에 비전을 제시하고 예루살렘 성벽 재건을 조직했다.','느헤미야 2~4장'],
+['다비다',[2,3,4],'선행과 구제를 실천하며 어려운 이웃을 섬겼다.','사도행전 9:36~39'],
+['루디아',[11,3,7],'복음을 받아들이고 자신의 집을 열어 믿음의 공동체를 환대했다.','사도행전 16:14~15, 40'],
+['브리스길라',[0,10,11],'아굴라와 함께 아볼로에게 하나님의 도를 더 정확히 설명하고 동역했다.','사도행전 18:24~26'],
+['디모데',[9,0,2],'동역자들과 함께 복음을 위해 섬기며 성도들을 돌보는 역할을 감당했다.','빌립보서 2:19~22, 디모데전서 4:11~16'],
+['베드로',[5,8,9],'복음을 담대히 전하고 믿음의 공동체를 돌보도록 부름받았다.','사도행전 2장, 요한복음 21:15~17'],
+['모세',[5,7,0],'하나님의 인도하심을 따라 백성을 이끌며 말씀을 전달했다.','출애굽기 3장, 신명기 4:1~9'],
+['아굴라',[0,2,11],'브리스길라와 함께 말씀을 가르치고 교회의 동역자로 섬겼다.','사도행전 18:24~26, 로마서 16:3~5'],
+['요셉',[6,5,10],'상황을 살피고 지혜롭게 자원을 관리하며 기근에 대비했다.','창세기 41장'],
+['선한 사마리아인',[4,2,3],'도움이 필요한 사람에게 가까이 다가가 시간과 자원을 사용했다.','누가복음 10:30~37 (예수님의 비유)'],
+['아볼로',[0,8,7],'성경을 바탕으로 예수님에 관한 말씀을 열심히 전했다.','사도행전 18:24~28'],
+['드보라',[5,10,1],'백성의 사사로서 판단을 내리고 바락에게 나아갈 방향을 제시했다.','사사기 4장'],
+['마르다',[2,11,7],'예수님을 집으로 맞아들이고 섬겼으며 믿음을 고백했다.','누가복음 10:38~42, 요한복음 11:21~27']];
+const GIFT_R=[
+[[7,8,0],'복음 전달자형'],[[5,6,7],'믿음의 개척자형'],[[2,3,4],'사랑의 실천가형'],[[1,9,4],'영혼의 동반자형'],[[0,10,1],'진리의 안내자형'],[[5,8,9],'복음 공동체 리더형'],[[2,11,3],'따뜻한 환대자형'],[[0,8,10],'복음의 변증가형'],[[5,6],'비전 설계자형'],[[8,7],'복음의 개척자형'],[[0,8],'말씀의 전달자형'],[[0,10],'진리의 탐구자형'],[[0,1],'성장의 길잡이형'],[[9,1],'신앙의 멘토형'],[[4,1],'마음의 위로자형'],[[4,9],'영혼의 돌봄형'],[[3,4],'긍휼의 나눔형'],[[2,6],'든든한 공동체 지원형'],[[11,8],'복음의 연결자형'],[[11,9],'공동체의 연결자형'],[[7,5],'믿음의 인도자형'],[[7,1],'소망의 격려자형'],[[3,7],'믿음의 후원자형'],[[5,10],'지혜로운 인도자형'],[[4,2],'사랑의 실천가형']];
+const GIFT_ROLE_NAMES=['말씀의 전달자','성장의 격려자','헌신적인 섬김이','기쁨의 나눔이','따뜻한 돌봄이','비전의 인도자','공동체 운영자','믿음의 동역자','복음의 메신저','영혼의 동행자','지혜의 안내자','공동체 환대자'];
 
 const INSPIRATIONS = [
   { word: "성실", do: "매달 감사 일기 3줄씩만 기록하기", drop: "남과 비교하며 조급해하는 마음", pray: "하루하루 주신 자리에서 기쁘게 성실하길" },
@@ -1461,218 +1879,539 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-/* ---------------- 1. QUIZ ---------------- */
-let quizStep = 0;
-let scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
-let quizBoard = loadList('quiz_board_v1', []).filter(item => item && item._id);
+/* ---------------- 1. 은사 발견 (36문항 · Firebase /giftBoard) ---------------- */
+const GIFT_STEP_SIZE = 6;
+const GIFT_TOTAL_STEPS = GIFT_Q.length / GIFT_STEP_SIZE;
+const GIFT_OPT_LABELS = { 1: '전혀 아니다', 2: '가끔 그렇다', 3: '자주 그렇다', 4: '매우 그렇다', 0: '경험 없을 때' };
+const GIFT_CATS = [
+  { key: 'word', label: '말씀·분별', ids: [0, 10], line: '말씀으로 방향을 잡아주는', head: '📖 말씀으로 방향을 잡는 다락방! 서로를 진리로 세워줄 팀' },
+  { key: 'care', label: '격려·돌봄', ids: [1, 4, 9], line: '지친 마음을 붙들어 주는', head: '💛 서로의 마음을 먼저 살피는 다락방! 곁에 있기만 해도 힐링' },
+  { key: 'serve', label: '섬김·나눔', ids: [2, 3, 11], line: '필요한 자리를 조용히 채우는', head: '🤲 조용히 필요한 자리를 채우는 다락방! 말보다 행동으로 보여주는 팀' },
+  { key: 'lead', label: '리더십·운영', ids: [5, 6], line: '공동체를 조직하고 이끄는', head: '🧭 방향을 정하고 척척 굴러가는 다락방! 맡겨두면 알아서 되는 팀' },
+  { key: 'faith', label: '믿음·전도', ids: [7, 8], line: '믿음으로 문을 열고 나아가는', head: '🔥 믿음으로 문을 열고 나아가는 다락방! 기도와 전도의 불씨가 있는 팀' }
+];
 
-function renderQuiz() {
-  const stage = document.getElementById('quiz-stage');
-  if (quizStep < QUIZ_QUESTIONS.length) {
-    const cur = QUIZ_QUESTIONS[quizStep];
-    const pct = Math.round(((quizStep) / QUIZ_QUESTIONS.length) * 100);
-    stage.innerHTML = `
-      <div class="section-head">
-        <h2>2027 나의 다락방 캐릭터 테스트</h2>
-        <span class="pill">Q${quizStep + 1} / ${QUIZ_QUESTIONS.length}</span>
-      </div>
-      <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
-      <p class="quiz-question">${cur.q}</p>
-      <div class="quiz-options">
-        ${cur.opts.map((o, i) => `<button class="option-btn" data-idx="${i}" type="button">${o.text}</button>`).join('')}
-      </div>
-    `;
-    stage.querySelectorAll('.option-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        const chosen = cur.opts[Number(b.dataset.idx)];
-        scores[chosen.type] += 1;
-        quizStep += 1;
-        renderQuiz();
-      });
-    });
-  } else {
-    const winnerKey = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
-    const res = QUIZ_RESULTS[winnerKey];
-    stage.innerHTML = `
-      <div class="result-box">
-        <span class="pill">2027 심리테스트 결과</span>
-        <div class="result-badge">${res.badge}</div>
-        <p style="font-weight:700;margin:0 0 10px;">${res.sub}</p>
-        <p style="margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:0.95rem;">${res.bibleBio}</p>
-        <p style="margin:0;color:var(--ink-soft);">${res.desc}</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px;">
-          <div style="padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:0.92rem;">
-            <strong style="color:var(--sage);display:block;margin-bottom:4px;">🤝 환상의 짝꿍</strong>${res.mate}
-          </div>
-          <div style="padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:0.92rem;">
-            <strong style="color:var(--accent);display:block;margin-bottom:4px;">⚠️ 2027년 조심할 점</strong>${res.caution}
-          </div>
-        </div>
-        <div class="result-keywords">
-          ${res.keywords.map(k => `<span class="pill sage">${k}</span>`).join('')}
-        </div>
-        <p style="margin:12px 0 0;font-size:0.95rem;border-left:3px solid var(--accent);padding-left:12px;">${res.verse}</p>
-        <div class="result-save-row">
-          <input class="input" id="quiz-player-name" placeholder="내 이름 입력 (결과 공유/등록)">
-          <button class="btn" id="quiz-save-btn" type="button">보드에 등록</button>
-          <button class="btn sage" id="quiz-img-btn" type="button">🖼️ 결과 이미지 저장</button>
-          <button class="btn secondary" id="quiz-copy-btn" type="button">📋 카톡 공유용 복사</button>
-          <button class="btn secondary" id="quiz-retry-btn" type="button">다시 하기</button>
-        </div>
-        <p id="quiz-share-msg" style="margin:10px 0 0;font-size:0.9rem;color:var(--sage);display:none;"></p>
-      </div>
-    `;
-    document.getElementById('quiz-img-btn').addEventListener('click', () => {
-      const name = document.getElementById('quiz-player-name').value.trim() || '나';
-      downloadCardImage(
-        `2027-유형-${name}.png`,
-        `${name}님: ${res.badge}`,
-        res.sub,
-        [
-          { label: '성경 인물 이야기', value: res.bibleBio },
-          { label: '환상의 짝꿍', value: res.mate },
-          { label: '2027 조심할 점', value: res.caution }
-        ],
-        res.verse
-      );
-    });
-    document.getElementById('quiz-copy-btn').addEventListener('click', () => {
-      const name = document.getElementById('quiz-player-name').value.trim() || '익명';
-      const txt = `[2027 유형] ${name} | ${res.badge} | ${res.sub}`;
-      copyShareText(txt, document.getElementById('quiz-share-msg'));
-    });
-    document.getElementById('quiz-save-btn').addEventListener('click', async () => {
-      const nameEl = document.getElementById('quiz-player-name');
-      const name = nameEl.value.trim();
-      if (!name) { nameEl.focus(); return; }
-      const saveBtn = document.getElementById('quiz-save-btn');
-      if (saveBtn.disabled) return;
-      saveBtn.disabled = true;
-      saveBtn.textContent = '등록 중…';
-      try {
-        await fbPost('/quizBoard.json', { name, badge: res.badge, sub: res.sub, createdAt: Date.now() });
-      } catch (e) {
-        setSyncStatus(false);
-        saveBtn.disabled = false;
-        saveBtn.textContent = '보드에 등록';
-        const msgEl = document.getElementById('quiz-share-msg');
-        if (msgEl) {
-          msgEl.textContent = '⚠️ 등록에 실패했어요. 인터넷 연결을 확인하고 다시 눌러주세요.';
-          msgEl.style.display = 'block';
-        }
-        return;
+let giftAnswers = Array(GIFT_Q.length).fill(null);
+let giftStep = -1; // -1: 검사 안내, 0~5: 문항 단계, 6: 결과
+let giftComboChoice = '';
+let giftRegistered = false;
+let giftNameDraft = '';
+let giftDraft = null;
+let giftBoard = loadList('gift_board_v1', []).filter(item => item && item._id);
+let lastGiftSig = null;
+
+(function loadGiftDraftFromStorage() {
+  const d = loadList('gift_draft_v1', null);
+  if (!d || !Array.isArray(d.answers) || d.answers.length !== GIFT_Q.length) return;
+  const answers = d.answers.map(v => (v === 1 || v === 2 || v === 3 || v === 4 || v === 0) ? v : null);
+  if (!answers.some(v => v !== null)) return;
+  const step = Math.min(Math.max(Number(d.step) || 0, 0), GIFT_TOTAL_STEPS);
+  giftDraft = { answers: answers, step: step };
+})();
+
+function persistGiftDraft(stepOverride) {
+  const step = stepOverride == null ? giftStep : stepOverride;
+  if (step < 0) return;
+  try {
+    localStorage.setItem('gift_draft_v1', JSON.stringify({ answers: giftAnswers, step: step }));
+  } catch (e) {}
+}
+
+function clearGiftDraft() {
+  giftDraft = null;
+  try { localStorage.removeItem('gift_draft_v1'); } catch (e) {}
+}
+
+function giftScoreLabel(n) {
+  return n >= 3.65 ? '뚜렷한 후보' : n >= 3 ? '유력한 후보' : n >= 2.25 ? '잠재적 은사' : n >= 1.65 ? '보통 수준' : '현재 두드러지지 않음';
+}
+
+function giftScores(answers) {
+  return GIFT_G.map((g, i) => {
+    const vals = [answers[i], answers[i + 12], answers[i + 24]].filter(v => v > 0);
+    return { i: i, g: g, s: vals.length >= 2 ? vals.reduce((x, y) => x + y, 0) / vals.length : null };
+  }).sort((x, y) => (y.s == null ? -1 : y.s) - (x.s == null ? -1 : x.s));
+}
+
+function giftCombosFor(valid) {
+  if (valid.length < 3) return [valid];
+  const pool = valid.filter(r => r.s >= valid[2].s);
+  const out = [];
+  const target = valid.slice(0, 3).reduce((s, r) => s + r.s, 0);
+  for (let i = 0; i < pool.length; i++) {
+    for (let j = i + 1; j < pool.length; j++) {
+      for (let k = j + 1; k < pool.length; k++) {
+        const c = [pool[i], pool[j], pool[k]];
+        if (Math.abs(c.reduce((s, r) => s + r.s, 0) - target) < 1e-8) out.push(c);
       }
-      await syncNow();
-      nameEl.value = '';
-      quizStep = 0;
-      scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
-      renderQuiz();
-    });
-    document.getElementById('quiz-retry-btn').addEventListener('click', () => {
-      quizStep = 0;
-      scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
-      renderQuiz();
-    });
-  }
-}
-
-function detectTypeKey(badge) {
-  if (badge.includes('베드로') || badge.includes('불꽃')) return 'fire';
-  if (badge.includes('바나바') || badge.includes('정원사')) return 'garden';
-  if (badge.includes('다윗') || badge.includes('스파크')) return 'spark';
-  if (badge.includes('다니엘') || badge.includes('버팀목')) return 'anchor';
-  return null;
-}
-
-function renderQuizBoard() {
-  const el = document.getElementById('quiz-board');
-  const sumEl = document.getElementById('quiz-team-summary');
-  document.getElementById('quiz-board-count').textContent = `${quizBoard.length}명 참여`;
-
-  if (quizBoard.length >= 2) {
-    const counts = { fire: 0, garden: 0, spark: 0, anchor: 0 };
-    quizBoard.forEach(item => {
-      const k = detectTypeKey(item.badge || '');
-      if (k) counts[k] += 1;
-    });
-    const labels = { fire: '베드로형(추진)', garden: '바나바형(위로)', spark: '다윗형(유쾌)', anchor: '다니엘형(든든)' };
-    const topKey = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
-    const missing = Object.keys(counts).filter(k => counts[k] === 0).map(k => labels[k]);
-    let headline = '✨ 네 가지 색깔이 골고루 모인 초대교회 드림팀!';
-    if (counts[topKey] >= Math.ceil(quizBoard.length * 0.5)) {
-      if (topKey === 'fire') headline = '🔥 추진력 폭발 다락방! 누가 브레이크 좀 잡아주세요 ㅋㅋ';
-      else if (topKey === 'garden') headline = '🌿 세상 따뜻한 힐링 다락방! 서로 위로하다 밤샐 각';
-      else if (topKey === 'spark') headline = '💡 아이디어·웃음 만렙 다락방! 모임마다 레전드 갱신 예정';
-      else if (topKey === 'anchor') headline = '⚓ 한결같이 든든한 다락방! 어떤 일에도 흔들림 제로';
     }
-    sumEl.innerHTML = `
-      <strong style="display:block;font-size:1.05rem;margin-bottom:4px;">🧩 우리 다락방 2027 팀 조합 총평</strong>
-      <div style="font-weight:700;margin-bottom:6px;">${headline}</div>
-      <div style="font-size:0.9rem;color:var(--ink-soft);">
-        베드로 ${counts.fire} · 바나바 ${counts.garden} · 다윗 ${counts.spark} · 다니엘 ${counts.anchor}
-        ${missing.length ? ` (아직 없는 유형: ${missing.join(', ')})` : ''}
-      </div>
-    `;
-    sumEl.style.display = 'block';
-  } else {
-    sumEl.style.display = 'none';
   }
+  return out;
+}
 
-  if (!quizBoard.length) {
-    el.innerHTML = `<p style="color:var(--ink-soft);grid-column:1/-1;">아직 등록된 결과가 없어요. 첫 번째 순원부터 테스트해 보세요!</p>`;
+function giftType(top) {
+  const ids = top.map(r => r.i);
+  const found = GIFT_R.find(r => r[0].every(i => ids.includes(i)));
+  if (found) return found[1];
+  return top.length ? top.slice(1).map(r => r.g[0]).join('·') + '의 ' + GIFT_ROLE_NAMES[top[0].i] + '형' : '은사 탐색형';
+}
+
+function giftPerson(top) {
+  const ids = top.map(r => r.i);
+  return GIFT_P.map(p => ({
+    p: p,
+    match: p[1].filter(i => ids.includes(i)).length,
+    weight: top.reduce((s, r) => s + (p[1].includes(r.i) ? r.s : 0), 0)
+  })).sort((x, y) => y.match - x.match || y.weight - x.weight)[0];
+}
+
+function scrollToGiftStage() {
+  const stage = document.getElementById('gift-stage');
+  if (!stage) return;
+  const top = Math.max(stage.getBoundingClientRect().top + window.scrollY - 12, 0);
+  try { window.scrollTo({ top: top, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, top); }
+}
+
+function giftOptionButtonsHtml(ix) {
+  const cur = giftAnswers[ix];
+  return [1, 2, 3, 4, 0].map(v => {
+    const sel = cur === v;
+    return `<button class="gift-opt${v === 0 ? ' is-unknown' : ''}${sel ? ' is-selected' : ''}" data-ix="${ix}" data-v="${v}" type="button" aria-pressed="${sel}"><span class="gift-opt-num">${v === 0 ? '모름' : v}</span><span class="gift-opt-lbl">${GIFT_OPT_LABELS[v]}</span></button>`;
+  }).join('');
+}
+
+function renderGiftIntro(stage) {
+  const answered = giftDraft ? giftDraft.answers.filter(v => v !== null).length : 0;
+  stage.innerHTML = `
+    <div class="result-box gift-intro">
+      <span class="pill">2027 다락방 은사 발견 검사</span>
+      <h2 class="gift-intro-title">하나님께서<br>내게 주신 선물</h2>
+      <p class="gift-intro-lead">내가 가진 은사를 발견하고, 서로 다른 선물을 가진 우리가 어떻게 함께할 수 있는지 알아보세요.</p>
+      <div class="gift-tags">
+        <span class="gift-tag">36문항</span>
+        <span class="gift-tag">6단계 · 약 7분</span>
+        <span class="gift-tag">12가지 은사</span>
+        <span class="gift-tag">상위 3개 조합 + 성경 인물</span>
+      </div>
+      <div class="row-actions">
+        <button class="btn" id="gift-start" type="button">✨ 은사 발견하기</button>
+        ${answered ? `<button class="btn secondary" id="gift-resume" type="button">⏎ 이어서 하기 (${answered}/36)</button>` : ''}
+      </div>
+      <div class="gift-guide">
+        <div>🙏 <strong>되고 싶은 모습이 아니라</strong> 평소 실제 행동과 경험을 기준으로 답해주세요.</div>
+        <div>🎁 결과에서 <strong>상위 3가지 은사의 조합</strong>, 닮은 성경 인물, 활용 방향을 살펴볼 수 있어요.</div>
+        <div>🌱 은사는 신앙의 우열을 가리는 기준이 아닙니다.</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('gift-start').addEventListener('click', () => {
+    giftAnswers = Array(GIFT_Q.length).fill(null);
+    giftStep = 0;
+    giftComboChoice = '';
+    giftRegistered = false;
+    giftNameDraft = '';
+    giftDraft = null;
+    persistGiftDraft();
+    renderGift();
+    scrollToGiftStage();
+  });
+  const resumeBtn = document.getElementById('gift-resume');
+  if (resumeBtn) resumeBtn.addEventListener('click', () => {
+    if (!giftDraft) return;
+    giftAnswers = giftDraft.answers.slice();
+    giftStep = giftDraft.step;
+    renderGift();
+    scrollToGiftStage();
+  });
+}
+
+function renderGiftStep(stage, step) {
+  const start = step * GIFT_STEP_SIZE;
+  const end = start + GIFT_STEP_SIZE;
+  const answered = giftAnswers.filter(v => v !== null).length;
+  const stepDone = giftAnswers.slice(start, end).every(v => v !== null);
+  const questions = [];
+  for (let ix = start; ix < end; ix++) {
+    questions.push(`
+      <div class="gift-q" data-q="${ix}">
+        <p class="gift-q-text"><span class="gift-q-num">${ix + 1}</span>${escapeHtml(GIFT_Q[ix])}</p>
+        <div class="gift-opts" role="group" aria-label="${ix + 1}번 응답">${giftOptionButtonsHtml(ix)}</div>
+      </div>`);
+  }
+  stage.innerHTML = `
+    <div class="section-head">
+      <h2>🎁 은사 발견 검사</h2>
+      <span class="pill">${step + 1} / ${GIFT_TOTAL_STEPS} 단계</span>
+    </div>
+    <div class="quiz-progress"><div class="quiz-progress-bar" id="gift-progress-bar" style="width:${(answered / GIFT_Q.length * 100).toFixed(1)}%"></div></div>
+    <p class="gift-legend">1 전혀 아니다 · 2 가끔 그렇다 · 3 자주 그렇다 · 4 매우 그렇다 · 모름 <span class="gift-count" id="gift-count">(${answered}/36)</span></p>
+    <p class="gift-tip">되고 싶은 모습이 아니라 <strong>평소 실제 행동과 경험</strong>을 기준으로 답해주세요. 경험이 부족하면 <strong>모름</strong>을 선택하세요.</p>
+    <div class="gift-q-grid">${questions.join('')}</div>
+    <div class="gift-nav">
+      <button class="btn secondary" id="gift-prev" type="button">⬅️ 이전</button>
+      <button class="btn" id="gift-next" type="button"${stepDone ? '' : ' disabled'}>${step === GIFT_TOTAL_STEPS - 1 ? '결과 확인 ✨' : '다음 ➡️'}</button>
+    </div>
+  `;
+
+  const refreshStepState = () => {
+    const count = giftAnswers.filter(v => v !== null).length;
+    const bar = document.getElementById('gift-progress-bar');
+    if (bar) bar.style.width = (count / GIFT_Q.length * 100).toFixed(1) + '%';
+    const cnt = document.getElementById('gift-count');
+    if (cnt) cnt.textContent = `(${count}/36)`;
+    const nextBtn = document.getElementById('gift-next');
+    if (nextBtn) nextBtn.disabled = !giftAnswers.slice(start, end).every(v => v !== null);
+  };
+
+  stage.querySelectorAll('.gift-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ix = Number(btn.dataset.ix);
+      const v = Number(btn.dataset.v);
+      if (!Number.isInteger(ix) || ix < start || ix >= end) return;
+      giftAnswers[ix] = v;
+      persistGiftDraft();
+      const group = btn.closest('.gift-opts');
+      if (group) {
+        group.querySelectorAll('.gift-opt').forEach(b => {
+          const on = Number(b.dataset.v) === v;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      refreshStepState();
+    });
+  });
+
+  document.getElementById('gift-prev').addEventListener('click', () => {
+    if (giftStep <= 0) {
+      const hasAny = giftAnswers.some(v => v !== null);
+      if (hasAny) {
+        giftDraft = { answers: giftAnswers.slice(), step: 0 };
+        persistGiftDraft(0);
+      }
+      giftStep = -1;
+      renderGift();
+      scrollToGiftStage();
+      return;
+    }
+    giftStep -= 1;
+    persistGiftDraft();
+    renderGift();
+    scrollToGiftStage();
+  });
+
+  document.getElementById('gift-next').addEventListener('click', () => {
+    if (!giftAnswers.slice(start, end).every(v => v !== null)) return;
+    giftStep = step + 1;
+    persistGiftDraft();
+    renderGift();
+    scrollToGiftStage();
+  });
+}
+
+function renderGiftResult(stage) {
+  const all = giftScores(giftAnswers);
+  const valid = all.filter(r => r.s !== null);
+  const strong = valid.filter(r => r.s >= 3);
+  const combos = giftCombosFor(valid);
+  const curCombo = giftComboChoice;
+  const chosenCombo = combos.find(c => c.map(r => r.i).join(',') === curCombo);
+  const top = chosenCombo || valid.slice(0, 3);
+  const complete = strong.length >= 3;
+  const typ = complete ? giftType(top) : '은사 탐색형';
+  const person = giftPerson(top);
+  const ids = top.map(r => r.i);
+  const topKey = top.map(r => r.i).join(',');
+  const summary = complete
+    ? top.map(r => r.g[3]).join(' ').replace(/며$/, '는') + ' 공동체에 유익을 더하는 모습을 발견할 수 있습니다.'
+    : '주요 은사 후보가 3개 미만이라 조합 유형은 아직 확정하지 않아요. 높은 영역을 중심으로 섬김을 경험해 보세요.';
+
+  stage.innerHTML = `
+    <div class="result-box">
+      <span class="pill">나의 은사 조합</span>
+      <div class="result-badge">${escapeHtml(typ)}</div>
+      <div class="result-keywords">
+        ${top.map(r => `<span class="pill sage">${escapeHtml(r.g[0])} ${r.s.toFixed(1)}</span>`).join('')}
+      </div>
+      <p style="margin:6px 0 0;font-weight:700;">${escapeHtml(summary)}</p>
+      ${combos.length > 1 ? `
+        <div class="gift-tie">
+          <label for="gift-combo">동점 은사가 있어요. 더 가까운 조합을 선택해 주세요.</label>
+          <select class="input" id="gift-combo">
+            ${combos.map(c => {
+              const key = c.map(r => r.i).join(',');
+              return `<option value="${key}"${key === topKey ? ' selected' : ''}>${c.map(r => escapeHtml(r.g[0])).join(' + ')}</option>`;
+            }).join('')}
+          </select>
+        </div>` : ''}
+    </div>
+
+    <div class="gift-block">
+      <h3 class="gift-subhead">나의 주요 은사 영역</h3>
+      ${top.length ? top.map(r => `
+        <div class="gift-top-gift">
+          <div class="gift-top-head">
+            <h4 class="gift-top-name">${escapeHtml(r.g[0])}</h4>
+            <span class="gift-top-score">${r.s.toFixed(1)} / 4 · ${giftScoreLabel(r.s)}</span>
+          </div>
+          <p class="gift-top-desc">${escapeHtml(r.g[1])}</p>
+          <p class="gift-top-use"><strong>활용 방향</strong> ${escapeHtml(r.g[2])}</p>
+          <div class="gift-score-track"><div class="gift-score-fill${r.s >= 3 ? ' is-strong' : ''}" style="width:${Math.max(0, Math.min(100, r.s / 4 * 100)).toFixed(1)}%"></div></div>
+        </div>`).join('')
+        : '<p style="margin:0;color:var(--ink-soft);">경험에 대한 응답이 부족해 점수를 정하기 어려워요. 모름을 조금 줄여 다시 해보세요.</p>'}
+    </div>
+
+    ${complete ? `
+    <div class="gift-block">
+      <span class="gift-eyebrow">나와 닮은 성경 인물</span>
+      <div class="gift-person">
+        <h4 class="gift-person-name">📖 ${escapeHtml(person.p[0])}</h4>
+        <p style="margin:0;">${escapeHtml(person.p[2])}</p>
+        <p class="gift-person-meta"><strong>공통 은사</strong>${person.p[1].filter(i => ids.includes(i)).map(i => escapeHtml(GIFT_G[i][0])).join(' · ')}</p>
+        <p class="gift-person-meta"><strong>묵상 말씀</strong>${escapeHtml(person.p[3])}</p>
+      </div>
+    </div>` : ''}
+
+    <div class="gift-block">
+      <h3 class="gift-subhead">전체 은사 점수</h3>
+      <div class="gift-bars">
+        ${all.map(r => `
+          <div class="gift-bar-row">
+            <span>${escapeHtml(r.g[0])}</span>
+            <div class="gift-bar-track"><div class="gift-bar-fill${r.s !== null && r.s >= 3 ? ' is-strong' : ''}" style="width:${((r.s || 0) / 4 * 100).toFixed(1)}%"></div></div>
+            <span class="gift-bar-val">${r.s === null ? '미정' : r.s.toFixed(1)}</span>
+          </div>`).join('')}
+      </div>
+      <p class="gift-disclaimer">3.7~4.0 뚜렷한 후보 / 3.0~3.6 유력한 후보 / 2.3~2.9 잠재적 은사 / 2.2 이하 현재 두드러지지 않음. 모름을 제외한 문항이 2개 미만이면 미정으로 표시합니다. 이 기준은 간이 활동용이며 검증된 진단 기준이 아닙니다.</p>
+    </div>
+
+    <div class="gift-block">
+      <h3 class="gift-subhead">함께 나눠요</h3>
+      <ol class="gift-share-list">
+        <li>결과에서 가장 공감되는 부분은?</li>
+        <li>하나님께서 나의 은사를 사용하셨다고 느낀 경험은?</li>
+        <li>서로에게서 발견했던 은사나 강점은?</li>
+        <li>앞으로 이 은사를 어디에 사용하고 싶은가?</li>
+      </ol>
+      <p class="gift-disclaimer">유형 이름은 활동용 창작 분류이며, 성경 인물은 기록된 행동을 바탕으로 연결한 예시입니다. 낮은 점수가 은사의 부재를 뜻하지 않습니다.</p>
+    </div>
+
+    <div class="gift-block">
+      <div class="result-save-row" style="margin-top:0;">
+        <input class="input" id="gift-player-name" maxlength="20" autocomplete="off" placeholder="내 이름 입력 (보드에 등록)" value="${escapeHtml(giftNameDraft)}">
+        <button class="btn" id="gift-save-btn" type="button"${giftRegistered ? ' disabled' : ''}>${giftRegistered ? '✅ 보드에 등록했어요' : '보드에 등록하기'}</button>
+        <button class="btn sage" id="gift-img-btn" type="button">🖼️ 결과 이미지 저장</button>
+        <button class="btn secondary" id="gift-copy-btn" type="button">📋 카톡 공유용 복사</button>
+        <button class="btn secondary" id="gift-retry-btn" type="button">다시 검사하기</button>
+      </div>
+      <p id="gift-share-msg" style="margin:10px 0 0;font-size:0.9rem;color:var(--sage);display:none;"></p>
+    </div>
+  `;
+
+  const comboEl = document.getElementById('gift-combo');
+  if (comboEl) comboEl.addEventListener('change', () => {
+    giftComboChoice = comboEl.value;
+    renderGift();
+  });
+
+  const nameEl = document.getElementById('gift-player-name');
+  nameEl.addEventListener('input', () => { giftNameDraft = nameEl.value; });
+
+  document.getElementById('gift-img-btn').addEventListener('click', () => {
+    const name = nameEl.value.trim() || '나';
+    const topLine = top.length ? top.map(r => `${r.g[0]} ${r.s.toFixed(1)}`).join(' · ') : '아직 탐색 중';
+    downloadCardImage(
+      `은사발견-${name}.png`,
+      `${name}님의 은사 조합 · ${typ}`,
+      `상위 은사: ${topLine}`,
+      [
+        { label: complete ? `닮은 성경 인물 · ${person.p[0]}` : '은사 탐색', value: complete ? person.p[2] : '주요 은사 후보를 조금 더 탐색해 보세요.' },
+        { label: '활용 방향', value: top.length ? top.map(r => `${r.g[0]}: ${r.g[2]}`).join(' / ') : '-' },
+        { label: '묵상 말씀', value: complete ? person.p[3] : '-' }
+      ],
+      '다락방 집들이 라운지 · 2027 · 은사 발견 검사'
+    );
+  });
+
+  document.getElementById('gift-copy-btn').addEventListener('click', () => {
+    const name = nameEl.value.trim() || '익명';
+    const lines = [
+      `[은사 발견] ${name}님의 은사 조합: ${typ}`,
+      `상위 은사: ${top.length ? top.map(r => `${r.g[0]} ${r.s.toFixed(1)}`).join(' · ') : '탐색 중'}`
+    ];
+    if (complete) lines.push(`닮은 성경 인물: ${person.p[0]} (${person.p[3]})`);
+    if (top.length) lines.push(`활용 방향: ${top.map(r => r.g[2]).join(' / ')}`);
+    copyShareText(lines.join('\n'), document.getElementById('gift-share-msg'));
+  });
+
+  document.getElementById('gift-retry-btn').addEventListener('click', () => {
+    giftAnswers = Array(GIFT_Q.length).fill(null);
+    giftStep = -1;
+    giftComboChoice = '';
+    giftRegistered = false;
+    giftNameDraft = '';
+    clearGiftDraft();
+    renderGift();
+    scrollToGiftStage();
+  });
+
+  document.getElementById('gift-save-btn').addEventListener('click', async () => {
+    if (giftRegistered) return;
+    const saveBtn = document.getElementById('gift-save-btn');
+    if (saveBtn.disabled) return;
+    const name = nameEl.value.trim().replace(/\s+/g, ' ').slice(0, 20);
+    if (!name) { nameEl.focus(); return; }
+    saveBtn.disabled = true;
+    saveBtn.textContent = '등록 중…';
+    const msgEl = document.getElementById('gift-share-msg');
+    const payload = {
+      name: name,
+      type: typ,
+      complete: complete,
+      person: complete ? person.p[0] : '',
+      top: top.map(r => ({ i: r.i, s: Math.round(r.s * 100) / 100 })),
+      createdAt: Date.now()
+    };
+    try {
+      await fbPost('/giftBoard.json', payload);
+    } catch (e) {
+      setSyncStatus(false);
+      saveBtn.disabled = false;
+      saveBtn.textContent = '보드에 등록하기';
+      if (msgEl) {
+        msgEl.textContent = '⚠️ 등록에 실패했어요. 인터넷 연결을 확인하고 다시 눌러주세요.';
+        msgEl.style.display = 'block';
+      }
+      return;
+    }
+    giftRegistered = true;
+    giftNameDraft = name;
+    nameEl.value = name;
+    clearGiftDraft();
+    saveBtn.disabled = true;
+    saveBtn.textContent = '✅ 보드에 등록했어요';
+    if (msgEl) {
+      msgEl.textContent = `✅ ${name} 님의 은사를 아래 '다락방 은사 보드'에 등록했어요!`;
+      msgEl.style.display = 'block';
+    }
+    await syncNow();
+  });
+}
+
+function renderGift() {
+  const stage = document.getElementById('gift-stage');
+  if (!stage) return;
+  if (giftStep < 0) { renderGiftIntro(stage); return; }
+  if (giftStep < GIFT_TOTAL_STEPS) { renderGiftStep(stage, giftStep); return; }
+  renderGiftResult(stage);
+}
+
+function giftTopOf(item) {
+  let raw = item && item.top;
+  if (!raw) return [];
+  if (!Array.isArray(raw)) raw = typeof raw === 'object' ? Object.keys(raw).map(k => raw[k]) : [];
+  return raw
+    .map(t => ({ i: Number(t && t.i), s: Number(t && t.s) }))
+    .filter(t => Number.isInteger(t.i) && t.i >= 0 && t.i < GIFT_G.length && isFinite(t.s))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3);
+}
+
+function buildGiftTeamSummary() {
+  const entries = giftBoard.map(item => giftTopOf(item)).filter(top => top.length > 0);
+  const n = giftBoard.length;
+  const counts = Array(GIFT_G.length).fill(0);
+  const scoreSum = Array(GIFT_G.length).fill(0);
+  entries.forEach(top => top.forEach(t => { counts[t.i] += 1; scoreSum[t.i] += t.s; }));
+  const ranked = counts.map((c, i) => ({ i: i, c: c, avg: c ? scoreSum[i] / c : 0 }))
+    .filter(x => x.c > 0)
+    .sort((a, b) => b.c - a.c || b.avg - a.avg || a.i - b.i);
+  const catStats = GIFT_CATS.map(cat => ({
+    cat: cat,
+    people: entries.filter(top => top.some(t => cat.ids.includes(t.i))).length,
+    mentions: counts.reduce((s, c, i) => s + (cat.ids.includes(i) ? c : 0), 0)
+  }));
+  const present = catStats.filter(c => c.people > 0).sort((a, b) => b.people - a.people || b.mentions - a.mentions);
+  const absent = catStats.filter(c => c.people === 0);
+  const topCat = present[0];
+  let headline = '';
+  if (present.length >= 4) headline = `🌈 ${present.length}가지 색깔이 골고루! 서로의 빈자리를 채우는 다락방 드림팀`;
+  else if (topCat && topCat.people >= Math.ceil(n * 0.5)) headline = topCat.cat.head;
+  else if (present.length === 0) headline = '🌱 은사를 탐색 중인 다락방! 함께 섬기며 선물을 발견해 가요';
+  else headline = `🧩 ${present.length}가지 은사가 어우러진 다락방! 저마다 다른 선물로 한 몸을 이루는 팀`;
+
+  const rankChips = ranked.slice(0, 5).map(x => `<span class="gift-sum-chip">${escapeHtml(GIFT_G[x.i][0])} <strong>${x.c}명</strong></span>`).join('');
+  let desc = present.length
+    ? `이 다락방에는 ${present.map(c => c.cat.line).join(', ')} 사람들이 함께해요. `
+    : '아직 은사 점수가 뚜렷한 순원이 보이지 않아요. ';
+  if (present.length >= 2) desc += '은사가 서로 달라서, 한 사람이 지칠 때 다른 사람이 그 자리를 받쳐 주는 든든한 조합이에요.';
+  else if (present.length === 1) desc += '한 계열에 힘이 모여 있어요. 다른 계열의 은사를 가진 순원이 합류하면 팀이 한층 균형 잡혀요.';
+
+  const missingGifts = counts.map((c, i) => c === 0 ? GIFT_G[i][0] : null).filter(Boolean);
+  let extra = '';
+  if (absent.length) extra += `<div>아직 보이지 않는 은사 계열: <strong>${absent.map(c => c.cat.label).join(', ')}</strong> — 그 자리를 채워줄 순원이 있다면 더 풍성해져요!</div>`;
+  if (missingGifts.length) extra += `<div>아직 보드에 없는 세부 은사: ${missingGifts.map(escapeHtml).join(', ')}</div>`;
+
+  return `
+    <strong class="gift-sum-title">🧩 우리 다락방 은사 조합 총평</strong>
+    <div class="gift-sum-headline">${headline}</div>
+    <div class="gift-sum-chips">${rankChips}</div>
+    <div class="gift-sum-desc">${desc}</div>
+    ${extra ? `<div class="gift-sum-extra">${extra}</div>` : ''}
+  `;
+}
+
+function renderGiftBoard() {
+  const el = document.getElementById('gift-board');
+  if (!el) return;
+  const countEl = document.getElementById('gift-board-count');
+  if (countEl) countEl.textContent = `${giftBoard.length}명 참여`;
+  const sumEl = document.getElementById('gift-team-summary');
+  if (sumEl) {
+    if (giftBoard.length >= 2) {
+      sumEl.innerHTML = buildGiftTeamSummary();
+      sumEl.style.display = 'block';
+    } else {
+      sumEl.innerHTML = '';
+      sumEl.style.display = 'none';
+    }
+  }
+  if (!giftBoard.length) {
+    el.innerHTML = `<p style="color:var(--ink-soft);grid-column:1/-1;">아직 등록된 은사가 없어요. 첫 번째 순원이 검사를 마치고 <strong>보드에 등록하기</strong>를 눌러 보세요!</p>`;
     return;
   }
-  el.innerHTML = quizBoard.map(item => `
+  el.innerHTML = giftBoard.map(item => {
+    const top = giftTopOf(item);
+    const personName = item.person ? String(item.person) : '';
+    return `
     <div class="mini-card">
-      <button class="del-x" data-qdel="${escapeHtml(item._id)}" type="button" aria-label="삭제">×</button>
-      <h4>${escapeHtml(item.name)} · ${escapeHtml(item.badge)}</h4>
-      <p>${escapeHtml(item.sub)}</p>
-    </div>
-  `).join('');
-  el.querySelectorAll('[data-qdel]').forEach(btn => {
+      <button class="del-x" data-gdel="${escapeHtml(item._id)}" type="button" aria-label="삭제">×</button>
+      <h4>${escapeHtml(item.name)}</h4>
+      <div class="gift-card-type">${escapeHtml(item.type || '은사 탐색형')}</div>
+      <div class="gift-card-tags">
+        ${top.length ? top.map(t => `<span class="gift-tag">${escapeHtml(GIFT_G[t.i][0])} <strong>${t.s.toFixed(1)}</strong></span>`).join('') : '<span class="gift-tag">점수 없음</span>'}
+      </div>
+      <p class="gift-card-person">📖 닮은 성경 인물: ${personName ? `<strong>${escapeHtml(personName)}</strong>` : '탐색 중'}</p>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('[data-gdel]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      const id = btn.dataset.qdel;
+      const id = btn.dataset.gdel;
       if (!id) return;
       btn.disabled = true;
-      quizBoard = quizBoard.filter(item => item._id !== id);
-      saveList('quiz_board_v1', quizBoard);
-      renderQuizBoard();
+      giftBoard = giftBoard.filter(item => item._id !== id);
+      saveList('gift_board_v1', giftBoard);
+      renderGiftBoard();
       try {
-        await fbDelete('/quizBoard/' + encodeURIComponent(id) + '.json');
+        await fbDelete('/giftBoard/' + encodeURIComponent(id) + '.json');
       } catch (e) {
-        lastQuizSig = null;
+        lastGiftSig = null;
         setSyncStatus(false);
       }
       await syncNow();
     });
   });
 }
-
-document.getElementById('quiz-import-btn').addEventListener('click', () => {
-  const box = document.getElementById('quiz-import-box');
-  box.style.display = box.style.display === 'none' ? 'block' : 'none';
-});
-
-document.getElementById('quiz-import-save').addEventListener('click', async () => {
-  const inp = document.getElementById('quiz-import-text');
-  const btn = document.getElementById('quiz-import-save');
-  const raw = inp.value.trim();
-  if (!raw || btn.disabled) return;
-  const cleaned = raw.replace('[2027 유형]', '').trim();
-  const parts = cleaned.split('|').map(s => s.trim());
-  const name = parts[0] || '순원';
-  const badge = parts[1] || '2027 참여';
-  const sub = parts[2] || cleaned;
-  btn.disabled = true;
-  try {
-    await fbPost('/quizBoard.json', { name, badge, sub, createdAt: Date.now() });
-    inp.value = '';
-  } catch (e) {
-    setSyncStatus(false);
-  }
-  btn.disabled = false;
-  await syncNow();
-});
 
 /* ---------------- 2. RESOLUTIONS ---------------- */
 let resList = loadList('resolutions_v1', []).filter(item => item && item._id);
@@ -2559,7 +3298,6 @@ document.getElementById('liar-name-input').addEventListener('keydown', (e) => {
 const FB_URL = "https://darakbang-c035e-default-rtdb.firebaseio.com";
 const SYNC_INTERVAL_MS = 2500;
 
-let lastQuizSig = null;
 let lastResSig = null;
 let lastTalkSig = null;
 let syncBusy = false;
@@ -2632,14 +3370,14 @@ function countRoundVotes(roundObj) {
 function applyRemote(data) {
   data = data || {};
 
-  // 1) 심리테스트 결과 보드 — #quiz-stage는 절대 건드리지 않는다
-  const nextQuiz = remoteToSortedList(data.quizBoard);
-  const quizSig = JSON.stringify(nextQuiz);
-  if (quizSig !== lastQuizSig) {
-    lastQuizSig = quizSig;
-    quizBoard = nextQuiz;
-    saveList('quiz_board_v1', quizBoard);
-    renderQuizBoard();
+  // 1) 은사 발견 보드 — #gift-stage(검사 화면)는 절대 건드리지 않는다
+  const nextGift = remoteToSortedList(data.giftBoard);
+  const giftSig = JSON.stringify(nextGift);
+  if (giftSig !== lastGiftSig) {
+    lastGiftSig = giftSig;
+    giftBoard = nextGift;
+    saveList('gift_board_v1', giftBoard);
+    renderGiftBoard();
   }
 
   // 2) 2027 다짐 벽 — 입력 중인 폼 필드는 절대 건드리지 않는다
@@ -2761,8 +3499,8 @@ if (liarRulesToggle && liarRulesBody) {
 }
 
 /* Init */
-renderQuiz();
-renderQuizBoard();
+renderGift();
+renderGiftBoard();
 renderResBoard();
 renderTalk();
 renderWheel();
