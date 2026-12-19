@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>다락방 집들이 라운지 · 2027</title>
+<style>
+/*
+  Three things this page could be:
+  1. A deep walnut-and-brass board game table spread out in a living room
+  2. A warm candlelight & cocoa evening lounge where a church small group gathers on sofas
+  3. A sunlit winter conservatory with ceramic cream and sage plants
+
+  Chosen: #2 — A warm evening living-room lounge (촛불과 따뜻한 조명 아래 모인 겨울 밤 다락방 라운지).
+  Ground: Deep warm espresso-charcoal (#191412) in dark mode / warm linen parchment (#F6EFE4) in light mode,
+  with terracotta-amber (#E47C3C) and olive-sage (#699C78) accents.
+  Designed for both StanbyME / laptop wide screens (large type, centered stage) and upright phones.
+*/
+
+:root {
+  --bg: #F6EFE4;
+  --surface: #FFFDF8;
+  --surface-2: #EFE4D4;
+  --ink: #231B16;
+  --ink-soft: #6C5D52;
+  --accent: #D9692B;
+  --accent-soft: rgba(217, 105, 43, 0.14);
+  --sage: #4B7F5C;
+  --sage-soft: rgba(75, 127, 92, 0.15);
+  --gold: #C78D24;
+  --border: rgba(35, 27, 22, 0.12);
+  --shadow: 0 12px 32px rgba(35, 27, 22, 0.08);
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171210;
+    --surface: #231C18;
+    --surface-2: #2E2520;
+    --ink: #F5ECE0;
+    --ink-soft: #B9AA9D;
+    --accent: #EB8447;
+    --accent-soft: rgba(235, 132, 71, 0.18);
+    --sage: #78B48B;
+    --sage-soft: rgba(120, 180, 139, 0.18);
+    --gold: #E6AD45;
+    --border: rgba(245, 236, 224, 0.12);
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+body {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  background-image:
+    radial-gradient(circle at 15% 10%, var(--accent-soft), transparent 42%),
+    radial-gradient(circle at 85% 90%, var(--sage-soft), transparent 45%);
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+}
+
+/* Header */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.hero-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(0.88rem, 1.5vw, 1rem);
+}
+
+.tv-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.tv-toggle:active {
+  transform: scale(0.97);
+}
+
+body.tv-mode {
+  font-size: 118%;
+}
+
+body.tv-mode .wrap {
+  max-width: 1240px;
+}
+
+/* Navigation Tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 680px) {
+  .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #FFFDF9;
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(217, 105, 43, 0.28);
+}
+
+.panel {
+  display: none;
+  animation: fadeUp 0.22s ease;
+}
+
+.panel.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.pill.sage {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #FFFDF9;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.secondary {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.btn.sage {
+  background: var(--sage);
+  color: #FFFDF9;
+}
+
+/* Quiz */
+.quiz-progress {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.quiz-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.quiz-question {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  margin: 0 0 20px;
+  line-height: 1.4;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option-btn {
+  text-align: left;
+  min-height: 64px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option-btn:active {
+  transform: scale(0.98);
+}
+
+.result-box {
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 30px);
+  background: linear-gradient(135deg, var(--accent-soft), var(--sage-soft));
+  border: 1px solid var(--border);
+}
+
+.result-badge {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  margin: 6px 0 10px;
+}
+
+.result-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.result-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.input {
+  flex: 1;
+  min-width: 180px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+textarea.input {
+  min-height: 92px;
+  resize: vertical;
+  width: 100%;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mini-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  position: relative;
+}
+
+.mini-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.mini-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.del-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* 2027 Resolutions */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+
+.res-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  position: relative;
+}
+
+.res-name {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.2rem;
+  margin: 0 0 10px;
+  color: var(--accent);
+}
+
+.res-item {
+  margin: 8px 0;
+  font-size: 0.96rem;
+}
+
+.res-item strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Balance & Talk */
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.mode-switch button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-switch button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.vs-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: stretch;
+  margin: 20px 0;
+}
+
+@media (max-width: 680px) {
+  .vs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vs-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 20px;
+  border-radius: 18px;
+  border: 2px solid rgba(35, 27, 22, 0.16);
+  background: #FFFDF9;
+  color: #1E1713;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.vs-card:hover {
+  border-color: var(--accent);
+}
+
+.vs-card:active {
+  transform: scale(0.98);
+}
+
+.vs-choice-text {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  color: #1E1713;
+  margin-bottom: 14px;
+}
+
+.vs-count {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.talk-box {
+  text-align: center;
+  padding: clamp(28px, 5vw, 48px) 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--sage-soft), var(--accent-soft));
+  border: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+.talk-q {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Roulette */
+.roulette-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 780px) {
+  .roulette-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wheel-stage {
+  position: relative;
+  width: min(340px, 82vw);
+  height: min(340px, 82vw);
+  margin: 0 auto;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 26px solid var(--accent);
+  z-index: 3;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+}
+
+#wheel-svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.18, 1);
+}
+
+.winner-banner {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  text-align: center;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.35rem;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.name-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.name-chip button {
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 2px;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-title-group">
+      <svg class="hero-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 30L32 12L54 30V52C54 54.2 52.2 56 50 56H14C11.8 56 10 54.2 10 52V30Z" fill="#D9692B"/>
+        <path d="M32 45C32 45 21 38.2 21 31.4C21 28.2 23.5 25.8 26.5 25.8C28.5 25.8 30.3 26.9 32 28.6C33.7 26.9 35.5 25.8 37.5 25.8C40.5 25.8 43 28.2 43 31.4C43 38.2 32 45 32 45Z" fill="#FFFDF8"/>
+      </svg>
+      <div>
+        <h1>다락방 집들이 라운지 · 2027</h1>
+        <p>스탠바이미·노트북에 띄워놓고 다 같이 즐기는 연말 나눔 &amp; 게임</p>
+      </div>
+    </div>
+    <button class="tv-toggle" id="tv-toggle" type="button">📺 큰 화면 글씨 키우기</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="quiz" type="button">🔮 2027 심리테스트</button>
+    <button class="tab-btn" data-tab="res" type="button">✍️ 2027 다짐 카드</button>
+    <button class="tab-btn" data-tab="talk" type="button">⚖️ 밸런스 &amp; 나눔</button>
+    <button class="tab-btn" data-tab="wheel" type="button">🎡 발표 순서 룰렛</button>
+  </nav>
+
+  <!-- 1. 2027 심리테스트 -->
+  <section class="panel active" id="panel-quiz">
+    <div class="card" id="quiz-stage"></div>
+    <div class="card">
+      <div class="section-head">
+        <h2>우리 다락방 2027 유형 보드</h2>
+        <div class="row-actions">
+          <button class="btn secondary" id="quiz-import-btn" type="button">📋 카톡 결과 붙여넣기</button>
+          <span class="pill sage" id="quiz-board-count">0명 참여</span>
+        </div>
+      </div>
+      <p style="margin:0 0 8px;color:var(--ink-soft);">각자 폰에서 테스트 후 공유한 텍스트를 붙여넣거나, 한 화면에서 순서대로 등록해 보세요.</p>
+      <div id="quiz-team-summary" style="display:none;margin:12px 0;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--accent-soft),var(--sage-soft));border:1px solid var(--border);"></div>
+      <div id="quiz-import-box" style="display:none;margin:12px 0;">
+        <div class="row-actions">
+          <input class="input" id="quiz-import-text" placeholder="순원이 카톡에 보낸 결과 문구를 붙여넣으세요">
+          <button class="btn sage" id="quiz-import-save" type="button">보드에 추가</button>
+        </div>
+      </div>
+      <div class="board-grid" id="quiz-board"></div>
+    </div>
+  </section>
+
+  <!-- 2. 2027 다짐 카드 -->
+  <section class="panel" id="panel-res">
+    <div class="card">
+      <div class="section-head">
+        <h2>2027 나의 다짐 &amp; 기도제목</h2>
+        <button class="btn secondary" id="inspire-btn" type="button">✨ 영감 문구 뽑기</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="res-name">이름 (또는 별명)</label>
+          <input class="input" id="res-name" placeholder="예: 오승">
+        </div>
+        <div class="field">
+          <label for="res-word">2027년 나의 한 단어</label>
+          <input class="input" id="res-word" placeholder="예: 담대함, 쉼, 감사, 도전">
+        </div>
+        <div class="field">
+          <label for="res-do">2027년에 꼭 해보고 싶은 것</label>
+          <input class="input" id="res-do" placeholder="예: 성경 1독, 주 3회 러닝, 다락방 MT">
+        </div>
+        <div class="field">
+          <label for="res-drop">2026년에 두고 갈 습관 하나</label>
+          <input class="input" id="res-drop" placeholder="예: 새벽까지 휴대폰 보기, 조급한 마음">
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label for="res-pray">다락방과 나누고 싶은 기도제목</label>
+        <textarea class="input" id="res-pray" placeholder="짧게 적어두면 돌아가며 서로 기도해 줄 수 있어요"></textarea>
+      </div>
+      <div class="row-actions" style="margin-top:14px;">
+        <button class="btn" id="res-save" type="button">📌 다짐 벽에 붙이기</button>
+        <button class="btn sage" id="res-share-img" type="button">🖼️ 내 다짐 카드 이미지 저장</button>
+        <button class="btn secondary" id="res-copy" type="button">📋 카톡 공유용 복사</button>
+      </div>
+      <p id="res-share-msg" style="margin:8px 0 0;font-size:0.9rem;color:var(--sage);display:none;"></p>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>다락방 2027 다짐 벽</h2>
+        <div class="row-actions">
+          <button class="btn secondary" id="res-import-btn" type="button">📋 카톡 다짐 붙여넣기</button>
+          <span class="pill" id="res-count">0장</span>
+        </div>
+      </div>
+      <div id="res-import-box" style="display:none;margin:12px 0;">
+        <div class="row-actions">
+          <textarea class="input" id="res-import-text" placeholder="순원이 카톡에 공유한 다짐 문구를 붙여넣으세요" style="min-height:72px;"></textarea>
+          <button class="btn sage" id="res-import-save" type="button">벽에 붙이기</button>
+        </div>
+      </div>
+      <div class="board-grid" id="res-board"></div>
+    </div>
+  </section>
+
+  <!-- 3. 밸런스 & 나눔 -->
+  <section class="panel" id="panel-talk">
+    <div class="card">
+      <div class="section-head">
+        <div class="mode-switch">
+          <button class="active" id="mode-balance" type="button">⚖️ 꿀잼 밸런스 게임</button>
+          <button id="mode-deep" type="button">💬 연말 나눔 질문</button>
+        </div>
+        <button class="btn secondary" id="next-topic" type="button">🔄 처음부터 다시</button>
+      </div>
+      <div id="talk-stage"></div>
+    </div>
+  </section>
+
+  <!-- 4. 룰렛 -->
+  <section class="panel" id="panel-wheel">
+    <div class="card">
+      <div class="section-head">
+        <h2>발표 순서 · 나눔 룰렛</h2>
+        <span class="pill" id="wheel-topic-label">발표 순서 정하기</span>
+      </div>
+      <div class="roulette-layout">
+        <div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <svg id="wheel-svg" viewBox="-150 -150 300 300"></svg>
+          </div>
+          <div class="row-actions" style="justify-content:center;margin-top:18px;">
+            <button class="btn" id="spin-btn" type="button">🎡 룰렛 돌리기!</button>
+          </div>
+          <div class="winner-banner" id="winner-banner" style="display:none;"></div>
+        </div>
+        <div>
+          <div class="field">
+            <label for="wheel-purpose">이번 룰렛 주제</label>
+            <input class="input" id="wheel-purpose" value="발표 순서 정하기" style="width:100%;margin-bottom:12px;">
+          </div>
+          <div class="field">
+            <label>참여자 추가</label>
+            <div class="row-actions">
+              <input class="input" id="new-member" placeholder="이름 입력 후 추가">
+              <button class="btn sage" id="add-member" type="button">추가</button>
+            </div>
+          </div>
+          <div class="chip-list" id="member-chips"></div>
+          <p style="font-size:0.86rem;color:var(--ink-soft);margin:8px 0 0;">팁: 한 명씩 당첨될 때마다 위에서 X를 눌러 빼면 순서대로 정할 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUIZ_QUESTIONS = [
+  {
+    q: "2027년 1월 1일 아침, 눈 뜨자마자 가장 먼저 할 것 같은 행동은?",
+    opts: [
+      { text: "올해 목표 리스트 노트에 쫙 적어 내려가기", type: "fire" },
+      { text: "따뜻한 차 마시며 감사 기도부터 조용히 드리기", type: "garden" },
+      { text: "가족·순원들에게 새해 첫 밈/응원 톡 보내기", type: "spark" },
+      { text: "일단 이불 속에서 올해 첫 계획을 천천히 다지기", type: "anchor" }
+    ]
+  },
+  {
+    q: "다락방에서 갑자기 주말 번개 모임을 정한다면 나의 포지션은?",
+    opts: [
+      { text: "시간·장소·예약까지 10분 만에 정리해 올린다", type: "fire" },
+      { text: "못 오는 순원이 마음 쓰이지 않게 먼저 챙긴다", type: "garden" },
+      { text: "여기 핫플 있다고 링크 5개와 드립을 투척한다", type: "spark" },
+      { text: "언제든 정해진 시간에 정확히 나타나 자리를 지킨다", type: "anchor" }
+    ]
+  },
+  {
+    q: "2026년을 돌아봤을 때 가장 뿌듯했던 순간은?",
+    opts: [
+      { text: "미뤄뒀던 도전을 결국 끝까지 해냈을 때", type: "fire" },
+      { text: "누군가 내 이야기 듣고 위로받았다고 말해줬을 때", type: "garden" },
+      { text: "별거 아닌 일상에서 다 같이 배꼽 잡고 웃었을 때", type: "spark" },
+      { text: "흔들릴 뻔한 순간에도 내 루틴을 지켜냈을 때", type: "anchor" }
+    ]
+  },
+  {
+    q: "갑자기 나에게 아무 일정 없는 토요일 오후 4시간이 생겼다!",
+    opts: [
+      { text: "평소 배우고 싶던 운동이나 공부를 바로 시작한다", type: "fire" },
+      { text: "조용한 카페에서 책 읽고 일기 쓰며 충전한다", type: "garden" },
+      { text: "근처 맛집이나 새 전시 찾아 바로 나가본다", type: "spark" },
+      { text: "밀린 집안일 싹 정리하고 맛있는 거 먹으며 쉰다", type: "anchor" }
+    ]
+  },
+  {
+    q: "2027년, 하나님이 나에게 딱 한 가지 선물을 주신다면?",
+    opts: [
+      { text: "지치지 않는 실행력과 돌파하는 담대함", type: "fire" },
+      { text: "사람의 마음을 깊이 품는 넓은 사랑과 평안", type: "garden" },
+      { text: "어디서든 길을 찾는 유연한 지혜와 유머", type: "spark" },
+      { text: "어떤 상황에도 흔들리지 않는 단단한 중심", type: "anchor" }
+    ]
+  },
+  {
+    q: "오늘 집들이에서 내가 제일 기대하고 있는 시간은?",
+    opts: [
+      { text: "새해 계획이랑 각자 인생 목표 듣는 시간", type: "fire" },
+      { text: "서로 근황 나누며 마음 깊이 이야기하는 시간", type: "garden" },
+      { text: "게임하고 웃고 떠들면서 맛있는 거 먹는 시간", type: "spark" },
+      { text: "편안한 공간에서 오랜만에 얼굴 보고 쉬는 시간", type: "anchor" }
+    ]
+  }
+];
+
+const QUIZ_RESULTS = {
+  fire: {
+    badge: "🔥 불꽃 개척자 · 베드로형",
+    sub: "2027년, 생각보다 발이 먼저 움직이는 실행의 아이콘",
+    bibleBio: "성경 속 베드로는: 예수님 제자 중 가장 먼저 물 위로 발을 내디딜 만큼 열정과 추진력이 넘치던 맏형이에요. 가끔 앞서가다 실수도 하지만 결국 가장 먼저 길을 여는 행동파입니다.",
+    desc: "올해 마음에 품은 비전이나 다짐이 있다면 가장 먼저 첫 삽을 뜨는 타입이에요. 다락방에서도 '일단 해보자!' 하며 모두를 앞으로 이끌어 주는 에너지가 넘칩니다.",
+    mate: "⚓ 다니엘형 (브레이크와 균형을 잡아주는 최고의 파트너!)",
+    caution: "열정이 앞서서 혼자 너무 빨리 달리다 지치지 않도록, 2027년엔 중간 쉼표도 꼭 챙기기!",
+    keywords: ["#실행력만렙", "#2027선발대", "#비전추진기"],
+    verse: "너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라 (잠 16:3)"
+  },
+  garden: {
+    badge: "🌿 평안의 정원사 · 바나바형",
+    sub: "곁에 있기만 해도 마음이 놓이는 따뜻한 중보자",
+    bibleBio: "성경 속 바나바는: 이름 뜻 자체가 '위로의 아들'인 초대교회 인물이에요. 아무도 믿어주지 않던 바울을 끝까지 감싸고 세워주며 곁을 지켜준 최고의 격려자입니다.",
+    desc: "말의 온도, 표정의 작은 변화까지 세심하게 살피는 사람이에요. 2027년 다락방 모임이 지친 이들에게 쉼표가 되도록 온기를 채워 주는 보석 같은 역할입니다.",
+    mate: "🔥 베드로형 (따뜻한 응원이 만나면 추진력 200% 시너지!)",
+    caution: "남 챙기느라 정작 내 마음 돌보는 걸 미루기 쉬워요. 내 필요도 솔직하게 나누기!",
+    keywords: ["#다락방힐러", "#깊은경청", "#따뜻한온기"],
+    verse: "평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 (요 14:27)"
+  },
+  spark: {
+    badge: "💡 유쾌한 스파크 · 다윗형",
+    sub: "어색한 공기마저 웃음으로 바꾸는 아이디어 뱅크",
+    bibleBio: "성경 속 다윗은: 악기를 연주하고 시를 쓰며 온몸으로 기쁨을 표현하던 감성 충만 인물이에요. 거인 골리앗 앞에서도 남다른 시선과 유쾌한 담대함으로 판을 뒤집은 주인공입니다.",
+    desc: "새로운 시도와 즐거운 순간을 누구보다 잘 발견해요. 2027년에는 일상의 소소한 기쁨을 발견해 주변 사람들에게 전염시키는 해가 될 거예요!",
+    mate: "🌿 바나바형 (아이디어에 따뜻한 실행력을 붙여주는 찰떡궁합!)",
+    caution: "흥미로운 게 많아서 시작은 여러 개 하는데 마무리가 흐지부지되지 않게 딱 한 가지만 끝까지!",
+    keywords: ["#분위기메이커", "#신선한시선", "#기쁨전도사"],
+    verse: "항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 (살전 5:16-18)"
+  },
+  anchor: {
+    badge: "⚓ 든든한 버팀목 · 다니엘형",
+    sub: "시간이 갈수록 진가가 드러나는 변치 않는 동역자",
+    bibleBio: "성경 속 다니엘은: 낯선 나라에서 왕과 환경이 여러 번 바뀌어도 하루 세 번 기도하던 자리를 묵묵히 지킨 인물이에요. 화려한 말보다 흔들리지 않는 성실함으로 끝까지 신뢰를 얻었습니다.",
+    desc: "화려한 말보다 꾸준한 자리 지킴으로 신뢰를 쌓는 타입이에요. 2027년 어떤 파도가 와도 다락방의 중심을 묵묵히 잡아주는 가장 든든한 기둥입니다.",
+    mate: "💡 다윗형 (묵묵한 내 일상에 유쾌한 활력을 불어넣어 주는 짝꿍!)",
+    caution: "속마음을 혼자 꾹 담아두는 편이라 가끔은 '나 요즘 힘들어' 하고 가볍게 털어놓아도 괜찮아요!",
+    keywords: ["#흔들리지않음", "#꾸준함의힘", "#신뢰100%"],
+    verse: "오직 여호와를 앙망하는 자는 새 힘을 얻으리니 (사 40:31)"
+  }
+};
+
+const INSPIRATIONS = [
+  { word: "성실", do: "매달 감사 일기 3줄씩만 기록하기", drop: "남과 비교하며 조급해하는 마음", pray: "하루하루 주신 자리에서 기쁘게 성실하길" },
+  { word: "담대함", do: "미뤄뒀던 새로운 모임/사역 한 가지 도전하기", drop: "시작도 전에 걱정부터 앞서는 습관", pray: "두려움보다 기대함으로 2027년을 열어가길" },
+  { word: "쉼", do: "일주일에 하루는 온전히 화면 끄고 산책하기", drop: "밤늦게까지 의미 없는 쇼츠 보며 밤새기", pray: "주님 안에서 진짜 안식을 누리는 한 해 되길" },
+  { word: "연결", do: "한 달에 한 번, 고마운 사람에게 먼저 연락하기", drop: "바쁘다는 핑계로 마음 표현 미루기", pray: "우리 다락방이 서로의 든든한 울타리가 되길" }
+];
+
+const BALANCE_GAMES = [
+  { a: "2027년 로또 2등 당첨", b: "2027년 매일 밤 8시간 꿀잠 보장" },
+  { a: "1년 내내 새벽기도 개근", b: "1년 내내 다락방 간식 당번" },
+  { a: "평생 찬양팀 메인 싱어", b: "평생 성경퀴즈 문제 출제자" },
+  { a: "다락방 MT 가서 5성급 배달음식", b: "정성 가득 집밥 (대신 약간 싱거움)" },
+  { a: "일주일 내내 스마트폰 없이 살기", b: "일주일 내내 커피·디저트 없이 살기" },
+  { a: "과거로 돌아가 2026년 하루 수정", b: "2027년 내 모습 딱 10분 미리 보기" },
+  { a: "내 모든 기도제목 다락방에 자동 공개", b: "내 모든 카톡 이모티콘 사용 내역 공개" },
+  { a: "아무리 먹어도 살 안 찌는 축복", b: "하루 4시간만 자도 풀충전 되는 체력" }
+];
+
+const DEEP_QUESTIONS = [
+  "2026년을 한 편의 영화 제목으로 짓는다면 뭐라고 붙이고 싶나요?",
+  "올해 내 삶에서 가장 예상치 못했던 감사나 은혜는 무엇이었나요?",
+  "2027년, 가장 먼저 도전해 보고 싶은 새로운 취미나 배움이 있다면?",
+  "2027년 12월 31일, 내가 꼭 웃고 있었으면 하는 이유 한 가지는?",
+  "올해 나에게 가장 큰 힘이 되었던 말이나 성경 구절이 있나요?",
+  "2027년에 다락방 순원들과 꼭 같이 해보고 싶은 버킷리스트가 있다면?",
+  "최근 나를 가장 많이 웃게 만든 사소한 사건은 무엇이었나요?",
+  "내년 이맘때의 나에게 한 문장만 미리 응원 편지를 보낸다면?"
+];
+
+/* Helpers for localStorage */
+function loadList(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function saveList(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) {}
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split('');
+  let line = '';
+  let curY = y;
+  for (let i = 0; i < words.length; i++) {
+    const testLine = line + words[i];
+    if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+      ctx.fillText(line, x, curY);
+      line = words[i];
+      curY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  if (line) ctx.fillText(line, x, curY);
+  return curY + lineHeight;
+}
+
+function downloadCardImage(filename, title, subtitle, lines, footer) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 960;
+  canvas.height = 1120;
+  const ctx = canvas.getContext('2d');
+  // Warm parchment card
+  ctx.fillStyle = '#F6EFE4';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#FFFDF8';
+  ctx.strokeStyle = '#D9692B';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.roundRect(48, 48, 864, 1024, 36);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#D9692B';
+  ctx.font = 'bold 28px Pretendard, sans-serif';
+  ctx.fillText('다락방 집들이 라운지 · 2027', 96, 128);
+
+  ctx.fillStyle = '#231B16';
+  ctx.font = 'bold 52px Pretendard, sans-serif';
+  let y = wrapText(ctx, title, 96, 210, 760, 64);
+
+  ctx.fillStyle = '#6C5D52';
+  ctx.font = '600 30px Pretendard, sans-serif';
+  y = wrapText(ctx, subtitle, 96, y + 12, 760, 44);
+
+  ctx.strokeStyle = 'rgba(35,27,22,0.12)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(96, y + 20);
+  ctx.lineTo(864, y + 20);
+  ctx.stroke();
+
+  y += 74;
+  lines.forEach(item => {
+    if (!item.value) return;
+    ctx.fillStyle = '#4B7F5C';
+    ctx.font = 'bold 24px Pretendard, sans-serif';
+    ctx.fillText(item.label, 96, y);
+    y += 38;
+    ctx.fillStyle = '#231B16';
+    ctx.font = '500 30px Pretendard, sans-serif';
+    y = wrapText(ctx, item.value, 96, y, 760, 44) + 22;
+  });
+
+  if (footer) {
+    ctx.fillStyle = '#6C5D52';
+    ctx.font = '500 24px Pretendard, sans-serif';
+    wrapText(ctx, footer, 96, 980, 760, 34);
+  }
+
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = canvas.toDataURL('image/png');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function copyShareText(text, msgEl) {
+  if (!msgEl) return;
+  msgEl.innerHTML = `
+    <div style="margin-top:8px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);">
+      <div style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:6px;">아래 문구를 꾹 눌러 전체 선택·복사해서 카톡방에 보내세요!</div>
+      <textarea class="input" readonly onclick="this.select()" style="min-height:64px;font-size:0.9rem;user-select:all;-webkit-user-select:all;">${text}</textarea>
+    </div>
+  `;
+  msgEl.style.display = 'block';
+  const ta = msgEl.querySelector('textarea');
+  if (ta) {
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+  }
+}
+
+/* TV Mode */
+const tvBtn = document.getElementById('tv-toggle');
+tvBtn.addEventListener('click', () => {
+  document.body.classList.toggle('tv-mode');
+  tvBtn.textContent = document.body.classList.contains('tv-mode')
+    ? '📱 기본 글씨 크기로'
+    : '📺 큰 화면 글씨 키우기';
+});
+
+/* Tabs */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------------- 1. QUIZ ---------------- */
+let quizStep = 0;
+let scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
+let quizBoard = loadList('quiz_board_v1', []);
+
+function renderQuiz() {
+  const stage = document.getElementById('quiz-stage');
+  if (quizStep < QUIZ_QUESTIONS.length) {
+    const cur = QUIZ_QUESTIONS[quizStep];
+    const pct = Math.round(((quizStep) / QUIZ_QUESTIONS.length) * 100);
+    stage.innerHTML = `
+      <div class="section-head">
+        <h2>2027 나의 다락방 캐릭터 테스트</h2>
+        <span class="pill">Q${quizStep + 1} / ${QUIZ_QUESTIONS.length}</span>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
+      <p class="quiz-question">${cur.q}</p>
+      <div class="quiz-options">
+        ${cur.opts.map((o, i) => `<button class="option-btn" data-idx="${i}" type="button">${o.text}</button>`).join('')}
+      </div>
+    `;
+    stage.querySelectorAll('.option-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const chosen = cur.opts[Number(b.dataset.idx)];
+        scores[chosen.type] += 1;
+        quizStep += 1;
+        renderQuiz();
+      });
+    });
+  } else {
+    const winnerKey = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
+    const res = QUIZ_RESULTS[winnerKey];
+    stage.innerHTML = `
+      <div class="result-box">
+        <span class="pill">2027 심리테스트 결과</span>
+        <div class="result-badge">${res.badge}</div>
+        <p style="font-weight:700;margin:0 0 10px;">${res.sub}</p>
+        <p style="margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:0.95rem;">${res.bibleBio}</p>
+        <p style="margin:0;color:var(--ink-soft);">${res.desc}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px;">
+          <div style="padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:0.92rem;">
+            <strong style="color:var(--sage);display:block;margin-bottom:4px;">🤝 환상의 짝꿍</strong>${res.mate}
+          </div>
+          <div style="padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:0.92rem;">
+            <strong style="color:var(--accent);display:block;margin-bottom:4px;">⚠️ 2027년 조심할 점</strong>${res.caution}
+          </div>
+        </div>
+        <div class="result-keywords">
+          ${res.keywords.map(k => `<span class="pill sage">${k}</span>`).join('')}
+        </div>
+        <p style="margin:12px 0 0;font-size:0.95rem;border-left:3px solid var(--accent);padding-left:12px;">${res.verse}</p>
+        <div class="result-save-row">
+          <input class="input" id="quiz-player-name" placeholder="내 이름 입력 (결과 공유/등록)">
+          <button class="btn" id="quiz-save-btn" type="button">보드에 등록</button>
+          <button class="btn sage" id="quiz-img-btn" type="button">🖼️ 결과 이미지 저장</button>
+          <button class="btn secondary" id="quiz-copy-btn" type="button">📋 카톡 공유용 복사</button>
+          <button class="btn secondary" id="quiz-retry-btn" type="button">다시 하기</button>
+        </div>
+        <p id="quiz-share-msg" style="margin:10px 0 0;font-size:0.9rem;color:var(--sage);display:none;"></p>
+      </div>
+    `;
+    document.getElementById('quiz-img-btn').addEventListener('click', () => {
+      const name = document.getElementById('quiz-player-name').value.trim() || '나';
+      downloadCardImage(
+        `2027-유형-${name}.png`,
+        `${name}님: ${res.badge}`,
+        res.sub,
+        [
+          { label: '성경 인물 이야기', value: res.bibleBio },
+          { label: '환상의 짝꿍', value: res.mate },
+          { label: '2027 조심할 점', value: res.caution }
+        ],
+        res.verse
+      );
+    });
+    document.getElementById('quiz-copy-btn').addEventListener('click', () => {
+      const name = document.getElementById('quiz-player-name').value.trim() || '익명';
+      const txt = `[2027 유형] ${name} | ${res.badge} | ${res.sub}`;
+      copyShareText(txt, document.getElementById('quiz-share-msg'));
+    });
+    document.getElementById('quiz-save-btn').addEventListener('click', () => {
+      const nameEl = document.getElementById('quiz-player-name');
+      const name = nameEl.value.trim();
+      if (!name) { nameEl.focus(); return; }
+      quizBoard.unshift({ name, badge: res.badge, sub: res.sub });
+      saveList('quiz_board_v1', quizBoard);
+      renderQuizBoard();
+      nameEl.value = '';
+      quizStep = 0;
+      scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
+      renderQuiz();
+    });
+    document.getElementById('quiz-retry-btn').addEventListener('click', () => {
+      quizStep = 0;
+      scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
+      renderQuiz();
+    });
+  }
+}
+
+function detectTypeKey(badge) {
+  if (badge.includes('베드로') || badge.includes('불꽃')) return 'fire';
+  if (badge.includes('바나바') || badge.includes('정원사')) return 'garden';
+  if (badge.includes('다윗') || badge.includes('스파크')) return 'spark';
+  if (badge.includes('다니엘') || badge.includes('버팀목')) return 'anchor';
+  return null;
+}
+
+function renderQuizBoard() {
+  const el = document.getElementById('quiz-board');
+  const sumEl = document.getElementById('quiz-team-summary');
+  document.getElementById('quiz-board-count').textContent = `${quizBoard.length}명 참여`;
+
+  if (quizBoard.length >= 2) {
+    const counts = { fire: 0, garden: 0, spark: 0, anchor: 0 };
+    quizBoard.forEach(item => {
+      const k = detectTypeKey(item.badge || '');
+      if (k) counts[k] += 1;
+    });
+    const labels = { fire: '베드로형(추진)', garden: '바나바형(위로)', spark: '다윗형(유쾌)', anchor: '다니엘형(든든)' };
+    const topKey = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    const missing = Object.keys(counts).filter(k => counts[k] === 0).map(k => labels[k]);
+    let headline = '✨ 네 가지 색깔이 골고루 모인 초대교회 드림팀!';
+    if (counts[topKey] >= Math.ceil(quizBoard.length * 0.5)) {
+      if (topKey === 'fire') headline = '🔥 추진력 폭발 다락방! 누가 브레이크 좀 잡아주세요 ㅋㅋ';
+      else if (topKey === 'garden') headline = '🌿 세상 따뜻한 힐링 다락방! 서로 위로하다 밤샐 각';
+      else if (topKey === 'spark') headline = '💡 아이디어·웃음 만렙 다락방! 모임마다 레전드 갱신 예정';
+      else if (topKey === 'anchor') headline = '⚓ 한결같이 든든한 다락방! 어떤 일에도 흔들림 제로';
+    }
+    sumEl.innerHTML = `
+      <strong style="display:block;font-size:1.05rem;margin-bottom:4px;">🧩 우리 다락방 2027 팀 조합 총평</strong>
+      <div style="font-weight:700;margin-bottom:6px;">${headline}</div>
+      <div style="font-size:0.9rem;color:var(--ink-soft);">
+        베드로 ${counts.fire} · 바나바 ${counts.garden} · 다윗 ${counts.spark} · 다니엘 ${counts.anchor}
+        ${missing.length ? ` (아직 없는 유형: ${missing.join(', ')})` : ''}
+      </div>
+    `;
+    sumEl.style.display = 'block';
+  } else {
+    sumEl.style.display = 'none';
+  }
+
+  if (!quizBoard.length) {
+    el.innerHTML = `<p style="color:var(--ink-soft);grid-column:1/-1;">아직 등록된 결과가 없어요. 첫 번째 순원부터 테스트해 보세요!</p>`;
+    return;
+  }
+  el.innerHTML = quizBoard.map((item, idx) => `
+    <div class="mini-card">
+      <button class="del-x" data-qdel="${idx}" type="button" aria-label="삭제">×</button>
+      <h4>${item.name} · ${item.badge}</h4>
+      <p>${item.sub}</p>
+    </div>
+  `).join('');
+  el.querySelectorAll('[data-qdel]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      quizBoard.splice(Number(btn.dataset.qdel), 1);
+      saveList('quiz_board_v1', quizBoard);
+      renderQuizBoard();
+    });
+  });
+}
+
+document.getElementById('quiz-import-btn').addEventListener('click', () => {
+  const box = document.getElementById('quiz-import-box');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+});
+
+document.getElementById('quiz-import-save').addEventListener('click', () => {
+  const inp = document.getElementById('quiz-import-text');
+  const raw = inp.value.trim();
+  if (!raw) return;
+  const cleaned = raw.replace('[2027 유형]', '').trim();
+  const parts = cleaned.split('|').map(s => s.trim());
+  const name = parts[0] || '순원';
+  const badge = parts[1] || '2027 참여';
+  const sub = parts[2] || cleaned;
+  quizBoard.unshift({ name, badge, sub });
+  saveList('quiz_board_v1', quizBoard);
+  inp.value = '';
+  renderQuizBoard();
+});
+
+/* ---------------- 2. RESOLUTIONS ---------------- */
+let resList = loadList('resolutions_v1', []);
+
+document.getElementById('inspire-btn').addEventListener('click', () => {
+  const pick = INSPIRATIONS[Math.floor(Math.random() * INSPIRATIONS.length)];
+  document.getElementById('res-word').value = pick.word;
+  document.getElementById('res-do').value = pick.do;
+  document.getElementById('res-drop').value = pick.drop;
+  document.getElementById('res-pray').value = pick.pray;
+});
+
+document.getElementById('res-save').addEventListener('click', () => {
+  const name = document.getElementById('res-name').value.trim();
+  const word = document.getElementById('res-word').value.trim();
+  const todo = document.getElementById('res-do').value.trim();
+  const drop = document.getElementById('res-drop').value.trim();
+  const pray = document.getElementById('res-pray').value.trim();
+  if (!name) { document.getElementById('res-name').focus(); return; }
+  resList.unshift({ name, word, todo, drop, pray });
+  saveList('resolutions_v1', resList);
+  ['res-name', 'res-word', 'res-do', 'res-drop', 'res-pray'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  renderResBoard();
+});
+
+document.getElementById('res-share-img').addEventListener('click', () => {
+  const name = document.getElementById('res-name').value.trim() || '나';
+  const word = document.getElementById('res-word').value.trim();
+  const todo = document.getElementById('res-do').value.trim();
+  const drop = document.getElementById('res-drop').value.trim();
+  const pray = document.getElementById('res-pray').value.trim();
+  downloadCardImage(
+    `2027-다짐-${name}.png`,
+    `${name}님의 2027 다짐${word ? ` · "${word}"` : ''}`,
+    '내년 이맘때 웃으며 다시 꺼내볼 다짐 카드',
+    [
+      { label: '2027년에 꼭 해보고 싶은 것', value: todo || '-' },
+      { label: '2026년에 두고 갈 습관', value: drop || '-' },
+      { label: '다락방 기도제목', value: pray || '-' }
+    ],
+    '다락방 집들이 라운지 · 2027'
+  );
+});
+
+document.getElementById('res-copy').addEventListener('click', () => {
+  const name = document.getElementById('res-name').value.trim() || '익명';
+  const word = document.getElementById('res-word').value.trim();
+  const todo = document.getElementById('res-do').value.trim();
+  const drop = document.getElementById('res-drop').value.trim();
+  const pray = document.getElementById('res-pray').value.trim();
+  const txt = `[2027 다짐] 이름:${name} / 한단어:${word} / 해볼것:${todo} / 두고갈것:${drop} / 기도제목:${pray}`;
+  copyShareText(txt, document.getElementById('res-share-msg'));
+});
+
+document.getElementById('res-import-btn').addEventListener('click', () => {
+  const box = document.getElementById('res-import-box');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+});
+
+document.getElementById('res-import-save').addEventListener('click', () => {
+  const inp = document.getElementById('res-import-text');
+  const raw = inp.value.trim();
+  if (!raw) return;
+  const pickField = (label) => {
+    const m = raw.match(new RegExp(label + ':([^/]+)'));
+    return m ? m[1].trim() : '';
+  };
+  const name = pickField('이름') || '순원';
+  const word = pickField('한단어');
+  const todo = pickField('해볼것') || raw;
+  const drop = pickField('두고갈것');
+  const pray = pickField('기도제목');
+  resList.unshift({ name, word, todo, drop, pray });
+  saveList('resolutions_v1', resList);
+  inp.value = '';
+  renderResBoard();
+});
+
+function renderResBoard() {
+  const board = document.getElementById('res-board');
+  document.getElementById('res-count').textContent = `${resList.length}장`;
+  if (!resList.length) {
+    board.innerHTML = `<p style="color:var(--ink-soft);grid-column:1/-1;">작성된 2027 다짐 카드가 여기에 모입니다.</p>`;
+    return;
+  }
+  board.innerHTML = resList.map((r, i) => `
+    <div class="res-card">
+      <button class="del-x" data-rdel="${i}" type="button" aria-label="삭제">×</button>
+      <h3 class="res-name">${r.name}${r.word ? ` · "${r.word}"` : ''}</h3>
+      ${r.todo ? `<div class="res-item"><strong>2027 하고 싶은 것</strong>${r.todo}</div>` : ''}
+      ${r.drop ? `<div class="res-item"><strong>두고 갈 습관</strong>${r.drop}</div>` : ''}
+      ${r.pray ? `<div class="res-item"><strong>기도제목</strong>${r.pray}</div>` : ''}
+    </div>
+  `).join('');
+  board.querySelectorAll('[data-rdel]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      resList.splice(Number(btn.dataset.rdel), 1);
+      saveList('resolutions_v1', resList);
+      renderResBoard();
+    });
+  });
+}
+
+/* ---------------- 3. BALANCE & DEEP TALK ---------------- */
+let talkMode = 'balance';
+let balIdx = 0;
+let balDone = false;
+let deepIdx = 0;
+let balVotes = BALANCE_GAMES.map(() => ({ a: 0, b: 0 }));
+
+document.getElementById('mode-balance').addEventListener('click', (e) => {
+  talkMode = 'balance';
+  e.target.classList.add('active');
+  document.getElementById('mode-deep').classList.remove('active');
+  document.getElementById('next-topic').textContent = '🔄 처음부터 다시';
+  renderTalk();
+});
+
+document.getElementById('mode-deep').addEventListener('click', (e) => {
+  talkMode = 'deep';
+  e.target.classList.add('active');
+  document.getElementById('mode-balance').classList.remove('active');
+  document.getElementById('next-topic').textContent = '🎲 다음 질문 뽑기';
+  renderTalk();
+});
+
+document.getElementById('next-topic').addEventListener('click', () => {
+  if (talkMode === 'balance') {
+    balIdx = 0;
+    balDone = false;
+    balVotes = BALANCE_GAMES.map(() => ({ a: 0, b: 0 }));
+  } else {
+    deepIdx = (deepIdx + 1) % DEEP_QUESTIONS.length;
+  }
+  renderTalk();
+});
+
+function renderTalk() {
+  const stage = document.getElementById('talk-stage');
+  if (talkMode === 'balance') {
+    if (balDone) {
+      const rows = BALANCE_GAMES.map((g, i) => {
+        const v = balVotes[i];
+        const winner = v.a === v.b
+          ? (v.a === 0 ? '미투표' : `무승부 (${v.a} : ${v.b})`)
+          : (v.a > v.b ? `🏆 ${g.a} (${v.a} : ${v.b})` : `🏆 ${g.b} (${v.b} : ${v.a})`);
+        return `
+          <div class="mini-card">
+            <h4>${i + 1}라운드 · ${winner}</h4>
+            <p>${g.a} vs ${g.b}</p>
+          </div>
+        `;
+      }).join('');
+      stage.innerHTML = `
+        <div class="section-head">
+          <h2>🏆 우리 다락방 밸런스 게임 8쌍 결과</h2>
+          <button class="btn" id="bal-restart" type="button">🔄 다시 하기</button>
+        </div>
+        <div class="board-grid">${rows}</div>
+      `;
+      document.getElementById('bal-restart').addEventListener('click', () => {
+        balIdx = 0;
+        balDone = false;
+        balVotes = BALANCE_GAMES.map(() => ({ a: 0, b: 0 }));
+        renderTalk();
+      });
+      return;
+    }
+
+    const g = BALANCE_GAMES[balIdx];
+    const v = balVotes[balIdx];
+    const isLast = balIdx + 1 === BALANCE_GAMES.length;
+    stage.innerHTML = `
+      <div class="section-head" style="margin-bottom:8px;">
+        <span class="pill">${balIdx + 1} / ${BALANCE_GAMES.length} 라운드</span>
+        <span style="color:var(--ink-soft);font-size:0.94rem;">다 같이 손들고 누르면서 실시간 투표해 보세요!</span>
+      </div>
+      <div class="vs-grid">
+        <button class="vs-card" id="vote-a" type="button">
+          <div class="vs-choice-text">${g.a}</div>
+          <div class="vs-count">${v.a}표</div>
+        </button>
+        <div class="vs-divider">VS</div>
+        <button class="vs-card" id="vote-b" type="button">
+          <div class="vs-choice-text">${g.b}</div>
+          <div class="vs-count">${v.b}표</div>
+        </button>
+      </div>
+      <div class="row-actions" style="justify-content:space-between;">
+        <button class="btn secondary" id="prev-bal" type="button" ${balIdx === 0 ? 'disabled style="opacity:0.45;"' : ''}>⬅️ 이전</button>
+        <div class="row-actions">
+          <button class="btn secondary" id="reset-votes" type="button">현재 표 초기화</button>
+          <button class="btn" id="next-bal" type="button">${isLast ? '🏆 8쌍 결과 모아보기' : '다음 라운드 ➡️'}</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('vote-a').addEventListener('click', () => { balVotes[balIdx].a += 1; renderTalk(); });
+    document.getElementById('vote-b').addEventListener('click', () => { balVotes[balIdx].b += 1; renderTalk(); });
+    document.getElementById('reset-votes').addEventListener('click', () => { balVotes[balIdx] = { a: 0, b: 0 }; renderTalk(); });
+    document.getElementById('prev-bal').addEventListener('click', () => {
+      if (balIdx > 0) { balIdx -= 1; renderTalk(); }
+    });
+    document.getElementById('next-bal').addEventListener('click', () => {
+      if (isLast) { balDone = true; } else { balIdx += 1; }
+      renderTalk();
+    });
+  } else {
+    stage.innerHTML = `
+      <p style="margin:0;color:var(--ink-soft);">질문 ${deepIdx + 1} / ${DEEP_QUESTIONS.length}</p>
+      <div class="talk-box">
+        <p class="talk-q">${DEEP_QUESTIONS[deepIdx]}</p>
+      </div>
+    `;
+  }
+}
+
+/* ---------------- 4. ROULETTE ---------------- */
+let members = loadList('roulette_members_v1', ['오승', '아내', '순원 1', '순원 2', '순원 3', '순원 4']);
+let currentDeg = 0;
+let spinning = false;
+const WHEEL_COLORS = ['#D9692B', '#4B7F5C', '#C78D24', '#6E5A4F', '#B85443', '#4E6B8A', '#8F6F4E', '#5F876D'];
+
+document.getElementById('wheel-purpose').addEventListener('input', (e) => {
+  document.getElementById('wheel-topic-label').textContent = e.target.value.trim() || '룰렛';
+});
+
+function renderWheel() {
+  const svg = document.getElementById('wheel-svg');
+  const chips = document.getElementById('member-chips');
+  chips.innerHTML = members.map((m, i) => `
+    <span class="name-chip">${m}<button data-mdel="${i}" type="button" aria-label="제거">×</button></span>
+  `).join('');
+  chips.querySelectorAll('[data-mdel]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (members.length <= 2) return;
+      members.splice(Number(btn.dataset.mdel), 1);
+      saveList('roulette_members_v1', members);
+      renderWheel();
+    });
+  });
+
+  const n = members.length;
+  const step = 360 / n;
+  const r = 140;
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const startAngle = (i * step - 90) * Math.PI / 180;
+    const endAngle = ((i + 1) * step - 90) * Math.PI / 180;
+    const x1 = r * Math.cos(startAngle), y1 = r * Math.sin(startAngle);
+    const x2 = r * Math.cos(endAngle), y2 = r * Math.sin(endAngle);
+    const largeArc = step > 180 ? 1 : 0;
+    const color = WHEEL_COLORS[i % WHEEL_COLORS.length];
+    const midAngle = ((i + 0.5) * step - 90) * Math.PI / 180;
+    const tx = 88 * Math.cos(midAngle), ty = 88 * Math.sin(midAngle);
+    const rot = (i + 0.5) * step;
+    html += `<path d="M0,0 L${x1},${y1} A${r},${r} 0 ${largeArc},1 ${x2},${y2} Z" fill="${color}" stroke="#FFFDF8" stroke-width="2"/>`;
+    html += `<text x="${tx}" y="${ty}" fill="#FFFDF8" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot}, ${tx}, ${ty})">${members[i].slice(0, 6)}</text>`;
+  }
+  html += `<circle cx="0" cy="0" r="18" fill="#FFFDF8" stroke="#231B16" stroke-width="3"/>`;
+  svg.innerHTML = html;
+}
+
+document.getElementById('add-member').addEventListener('click', () => {
+  const inp = document.getElementById('new-member');
+  const val = inp.value.trim();
+  if (!val) return;
+  members.push(val);
+  saveList('roulette_members_v1', members);
+  inp.value = '';
+  renderWheel();
+});
+
+document.getElementById('spin-btn').addEventListener('click', () => {
+  if (spinning || members.length < 2) return;
+  spinning = true;
+  const banner = document.getElementById('winner-banner');
+  banner.style.display = 'none';
+  const extra = 1440 + Math.floor(Math.random() * 360);
+  currentDeg += extra;
+  const svg = document.getElementById('wheel-svg');
+  svg.style.transform = `rotate(${currentDeg}deg)`;
+  setTimeout(() => {
+    const normalized = (360 - (currentDeg % 360)) % 360;
+    const idx = Math.floor(normalized / (360 / members.length)) % members.length;
+    const purpose = document.getElementById('wheel-purpose').value.trim() || '당첨';
+    banner.textContent = `🎉 [${purpose}] → ${members[idx]} 님!`;
+    banner.style.display = 'block';
+    spinning = false;
+  }, 3900);
+});
+
+/* Init */
+renderQuiz();
+renderQuizBoard();
+renderResBoard();
+renderTalk();
+renderWheel();
+</script>
+</body>
+</html>
