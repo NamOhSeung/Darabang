@@ -139,6 +139,34 @@ body {
   transform: scale(0.97);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sync-badge.ok {
+  color: var(--sage);
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
 body.tv-mode {
   font-size: 118%;
 }
@@ -670,7 +698,10 @@ textarea.input {
         <p>스탠바이미·노트북에 띄워놓고 다 같이 즐기는 연말 나눔 &amp; 게임</p>
       </div>
     </div>
-    <button class="tv-toggle" id="tv-toggle" type="button">📺 큰 화면 글씨 키우기</button>
+    <div class="hero-actions">
+      <span class="sync-badge" id="sync-badge" title="Firebase 실시간 동기화 상태">🔄 연결 중</span>
+      <button class="tv-toggle" id="tv-toggle" type="button">📺 큰 화면 글씨 키우기</button>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -1068,13 +1099,14 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'talk') refreshTalkIfChanged();
   });
 });
 
 /* ---------------- 1. QUIZ ---------------- */
 let quizStep = 0;
 let scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
-let quizBoard = loadList('quiz_board_v1', []);
+let quizBoard = loadList('quiz_board_v1', []).filter(item => item && item._id);
 
 function renderQuiz() {
   const stage = document.getElementById('quiz-stage');
@@ -1151,13 +1183,28 @@ function renderQuiz() {
       const txt = `[2027 유형] ${name} | ${res.badge} | ${res.sub}`;
       copyShareText(txt, document.getElementById('quiz-share-msg'));
     });
-    document.getElementById('quiz-save-btn').addEventListener('click', () => {
+    document.getElementById('quiz-save-btn').addEventListener('click', async () => {
       const nameEl = document.getElementById('quiz-player-name');
       const name = nameEl.value.trim();
       if (!name) { nameEl.focus(); return; }
-      quizBoard.unshift({ name, badge: res.badge, sub: res.sub });
-      saveList('quiz_board_v1', quizBoard);
-      renderQuizBoard();
+      const saveBtn = document.getElementById('quiz-save-btn');
+      if (saveBtn.disabled) return;
+      saveBtn.disabled = true;
+      saveBtn.textContent = '등록 중…';
+      try {
+        await fbPost('/quizBoard.json', { name, badge: res.badge, sub: res.sub, createdAt: Date.now() });
+      } catch (e) {
+        setSyncStatus(false);
+        saveBtn.disabled = false;
+        saveBtn.textContent = '보드에 등록';
+        const msgEl = document.getElementById('quiz-share-msg');
+        if (msgEl) {
+          msgEl.textContent = '⚠️ 등록에 실패했어요. 인터넷 연결을 확인하고 다시 눌러주세요.';
+          msgEl.style.display = 'block';
+        }
+        return;
+      }
+      await syncNow();
       nameEl.value = '';
       quizStep = 0;
       scores = { fire: 0, garden: 0, spark: 0, anchor: 0 };
@@ -1217,18 +1264,28 @@ function renderQuizBoard() {
     el.innerHTML = `<p style="color:var(--ink-soft);grid-column:1/-1;">아직 등록된 결과가 없어요. 첫 번째 순원부터 테스트해 보세요!</p>`;
     return;
   }
-  el.innerHTML = quizBoard.map((item, idx) => `
+  el.innerHTML = quizBoard.map(item => `
     <div class="mini-card">
-      <button class="del-x" data-qdel="${idx}" type="button" aria-label="삭제">×</button>
-      <h4>${item.name} · ${item.badge}</h4>
-      <p>${item.sub}</p>
+      <button class="del-x" data-qdel="${escapeHtml(item._id)}" type="button" aria-label="삭제">×</button>
+      <h4>${escapeHtml(item.name)} · ${escapeHtml(item.badge)}</h4>
+      <p>${escapeHtml(item.sub)}</p>
     </div>
   `).join('');
   el.querySelectorAll('[data-qdel]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      quizBoard.splice(Number(btn.dataset.qdel), 1);
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.qdel;
+      if (!id) return;
+      btn.disabled = true;
+      quizBoard = quizBoard.filter(item => item._id !== id);
       saveList('quiz_board_v1', quizBoard);
       renderQuizBoard();
+      try {
+        await fbDelete('/quizBoard/' + encodeURIComponent(id) + '.json');
+      } catch (e) {
+        lastQuizSig = null;
+        setSyncStatus(false);
+      }
+      await syncNow();
     });
   });
 }
@@ -1238,23 +1295,29 @@ document.getElementById('quiz-import-btn').addEventListener('click', () => {
   box.style.display = box.style.display === 'none' ? 'block' : 'none';
 });
 
-document.getElementById('quiz-import-save').addEventListener('click', () => {
+document.getElementById('quiz-import-save').addEventListener('click', async () => {
   const inp = document.getElementById('quiz-import-text');
+  const btn = document.getElementById('quiz-import-save');
   const raw = inp.value.trim();
-  if (!raw) return;
+  if (!raw || btn.disabled) return;
   const cleaned = raw.replace('[2027 유형]', '').trim();
   const parts = cleaned.split('|').map(s => s.trim());
   const name = parts[0] || '순원';
   const badge = parts[1] || '2027 참여';
   const sub = parts[2] || cleaned;
-  quizBoard.unshift({ name, badge, sub });
-  saveList('quiz_board_v1', quizBoard);
-  inp.value = '';
-  renderQuizBoard();
+  btn.disabled = true;
+  try {
+    await fbPost('/quizBoard.json', { name, badge, sub, createdAt: Date.now() });
+    inp.value = '';
+  } catch (e) {
+    setSyncStatus(false);
+  }
+  btn.disabled = false;
+  await syncNow();
 });
 
 /* ---------------- 2. RESOLUTIONS ---------------- */
-let resList = loadList('resolutions_v1', []);
+let resList = loadList('resolutions_v1', []).filter(item => item && item._id);
 
 document.getElementById('inspire-btn').addEventListener('click', () => {
   const pick = INSPIRATIONS[Math.floor(Math.random() * INSPIRATIONS.length)];
@@ -1264,19 +1327,28 @@ document.getElementById('inspire-btn').addEventListener('click', () => {
   document.getElementById('res-pray').value = pick.pray;
 });
 
-document.getElementById('res-save').addEventListener('click', () => {
+document.getElementById('res-save').addEventListener('click', async () => {
   const name = document.getElementById('res-name').value.trim();
   const word = document.getElementById('res-word').value.trim();
   const todo = document.getElementById('res-do').value.trim();
   const drop = document.getElementById('res-drop').value.trim();
   const pray = document.getElementById('res-pray').value.trim();
   if (!name) { document.getElementById('res-name').focus(); return; }
-  resList.unshift({ name, word, todo, drop, pray });
-  saveList('resolutions_v1', resList);
+  const btn = document.getElementById('res-save');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    await fbPost('/resolutions.json', { name, word, todo, drop, pray, createdAt: Date.now() });
+  } catch (e) {
+    setSyncStatus(false);
+    btn.disabled = false;
+    return;
+  }
+  btn.disabled = false;
   ['res-name', 'res-word', 'res-do', 'res-drop', 'res-pray'].forEach(id => {
     document.getElementById(id).value = '';
   });
-  renderResBoard();
+  await syncNow();
 });
 
 document.getElementById('res-share-img').addEventListener('click', () => {
@@ -1313,10 +1385,11 @@ document.getElementById('res-import-btn').addEventListener('click', () => {
   box.style.display = box.style.display === 'none' ? 'block' : 'none';
 });
 
-document.getElementById('res-import-save').addEventListener('click', () => {
+document.getElementById('res-import-save').addEventListener('click', async () => {
   const inp = document.getElementById('res-import-text');
+  const btn = document.getElementById('res-import-save');
   const raw = inp.value.trim();
-  if (!raw) return;
+  if (!raw || btn.disabled) return;
   const pickField = (label) => {
     const m = raw.match(new RegExp(label + ':([^/]+)'));
     return m ? m[1].trim() : '';
@@ -1326,10 +1399,15 @@ document.getElementById('res-import-save').addEventListener('click', () => {
   const todo = pickField('해볼것') || raw;
   const drop = pickField('두고갈것');
   const pray = pickField('기도제목');
-  resList.unshift({ name, word, todo, drop, pray });
-  saveList('resolutions_v1', resList);
-  inp.value = '';
-  renderResBoard();
+  btn.disabled = true;
+  try {
+    await fbPost('/resolutions.json', { name, word, todo, drop, pray, createdAt: Date.now() });
+    inp.value = '';
+  } catch (e) {
+    setSyncStatus(false);
+  }
+  btn.disabled = false;
+  await syncNow();
 });
 
 function renderResBoard() {
@@ -1339,20 +1417,30 @@ function renderResBoard() {
     board.innerHTML = `<p style="color:var(--ink-soft);grid-column:1/-1;">작성된 2027 다짐 카드가 여기에 모입니다.</p>`;
     return;
   }
-  board.innerHTML = resList.map((r, i) => `
+  board.innerHTML = resList.map(r => `
     <div class="res-card">
-      <button class="del-x" data-rdel="${i}" type="button" aria-label="삭제">×</button>
-      <h3 class="res-name">${r.name}${r.word ? ` · "${r.word}"` : ''}</h3>
-      ${r.todo ? `<div class="res-item"><strong>2027 하고 싶은 것</strong>${r.todo}</div>` : ''}
-      ${r.drop ? `<div class="res-item"><strong>두고 갈 습관</strong>${r.drop}</div>` : ''}
-      ${r.pray ? `<div class="res-item"><strong>기도제목</strong>${r.pray}</div>` : ''}
+      <button class="del-x" data-rdel="${escapeHtml(r._id)}" type="button" aria-label="삭제">×</button>
+      <h3 class="res-name">${escapeHtml(r.name)}${r.word ? ` · "${escapeHtml(r.word)}"` : ''}</h3>
+      ${r.todo ? `<div class="res-item"><strong>2027 하고 싶은 것</strong>${escapeHtml(r.todo)}</div>` : ''}
+      ${r.drop ? `<div class="res-item"><strong>두고 갈 습관</strong>${escapeHtml(r.drop)}</div>` : ''}
+      ${r.pray ? `<div class="res-item"><strong>기도제목</strong>${escapeHtml(r.pray)}</div>` : ''}
     </div>
   `).join('');
   board.querySelectorAll('[data-rdel]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      resList.splice(Number(btn.dataset.rdel), 1);
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.rdel;
+      if (!id) return;
+      btn.disabled = true;
+      resList = resList.filter(r => r._id !== id);
       saveList('resolutions_v1', resList);
       renderResBoard();
+      try {
+        await fbDelete('/resolutions/' + encodeURIComponent(id) + '.json');
+      } catch (e) {
+        lastResSig = null;
+        setSyncStatus(false);
+      }
+      await syncNow();
     });
   });
 }
@@ -1363,10 +1451,23 @@ let balIdx = 0;
 let balDone = false;
 let deepIdx = 0;
 let balVotes = BALANCE_GAMES.map(() => ({ a: 0, b: 0 }));
+let pendingVotes = []; // 이 폰에서 누른 투표 중 서버 반영 확인 전인 것 { round, side, key }
+
+function displayVotes(i) {
+  const base = balVotes[i] || { a: 0, b: 0 };
+  let a = base.a;
+  let b = base.b;
+  pendingVotes.forEach(p => {
+    if (p.round !== i) return;
+    if (p.side === 'a') a += 1;
+    else if (p.side === 'b') b += 1;
+  });
+  return { a, b };
+}
 
 document.getElementById('mode-balance').addEventListener('click', (e) => {
   talkMode = 'balance';
-  e.target.classList.add('active');
+  e.currentTarget.classList.add('active');
   document.getElementById('mode-deep').classList.remove('active');
   document.getElementById('next-topic').textContent = '🔄 처음부터 다시';
   renderTalk();
@@ -1374,7 +1475,7 @@ document.getElementById('mode-balance').addEventListener('click', (e) => {
 
 document.getElementById('mode-deep').addEventListener('click', (e) => {
   talkMode = 'deep';
-  e.target.classList.add('active');
+  e.currentTarget.classList.add('active');
   document.getElementById('mode-balance').classList.remove('active');
   document.getElementById('next-topic').textContent = '🎲 다음 질문 뽑기';
   renderTalk();
@@ -1384,19 +1485,24 @@ document.getElementById('next-topic').addEventListener('click', () => {
   if (talkMode === 'balance') {
     balIdx = 0;
     balDone = false;
-    balVotes = BALANCE_GAMES.map(() => ({ a: 0, b: 0 }));
+    resetAllVotes();
   } else {
     deepIdx = (deepIdx + 1) % DEEP_QUESTIONS.length;
+    renderTalk();
   }
-  renderTalk();
 });
 
 function renderTalk() {
+  renderTalkStage();
+  lastTalkSig = currentTalkSig();
+}
+
+function renderTalkStage() {
   const stage = document.getElementById('talk-stage');
   if (talkMode === 'balance') {
     if (balDone) {
       const rows = BALANCE_GAMES.map((g, i) => {
-        const v = balVotes[i];
+        const v = displayVotes(i);
         const winner = v.a === v.b
           ? (v.a === 0 ? '미투표' : `무승부 (${v.a} : ${v.b})`)
           : (v.a > v.b ? `🏆 ${g.a} (${v.a} : ${v.b})` : `🏆 ${g.b} (${v.b} : ${v.a})`);
@@ -1417,14 +1523,13 @@ function renderTalk() {
       document.getElementById('bal-restart').addEventListener('click', () => {
         balIdx = 0;
         balDone = false;
-        balVotes = BALANCE_GAMES.map(() => ({ a: 0, b: 0 }));
-        renderTalk();
+        resetAllVotes();
       });
       return;
     }
 
     const g = BALANCE_GAMES[balIdx];
-    const v = balVotes[balIdx];
+    const v = displayVotes(balIdx);
     const isLast = balIdx + 1 === BALANCE_GAMES.length;
     stage.innerHTML = `
       <div class="section-head" style="margin-bottom:8px;">
@@ -1450,9 +1555,9 @@ function renderTalk() {
         </div>
       </div>
     `;
-    document.getElementById('vote-a').addEventListener('click', () => { balVotes[balIdx].a += 1; renderTalk(); });
-    document.getElementById('vote-b').addEventListener('click', () => { balVotes[balIdx].b += 1; renderTalk(); });
-    document.getElementById('reset-votes').addEventListener('click', () => { balVotes[balIdx] = { a: 0, b: 0 }; renderTalk(); });
+    document.getElementById('vote-a').addEventListener('click', () => { submitVote('a'); });
+    document.getElementById('vote-b').addEventListener('click', () => { submitVote('b'); });
+    document.getElementById('reset-votes').addEventListener('click', () => { resetRoundVotes(balIdx); });
     document.getElementById('prev-bal').addEventListener('click', () => {
       if (balIdx > 0) { balIdx -= 1; renderTalk(); }
     });
@@ -1468,6 +1573,25 @@ function renderTalk() {
       </div>
     `;
   }
+}
+
+function currentTalkSig() {
+  if (talkMode !== 'balance') return 'deep:' + deepIdx;
+  if (balDone) {
+    return 'summary:' + BALANCE_GAMES.map((_, i) => {
+      const v = displayVotes(i);
+      return v.a + '-' + v.b;
+    }).join(',');
+  }
+  const v = displayVotes(balIdx);
+  return 'round:' + balIdx + ':' + v.a + '-' + v.b;
+}
+
+function refreshTalkIfChanged() {
+  if (talkMode !== 'balance') return;
+  const panel = document.getElementById('panel-talk');
+  if (!panel || !panel.classList.contains('active')) return;
+  if (currentTalkSig() !== lastTalkSig) renderTalk();
 }
 
 /* ---------------- 4. ROULETTE ---------------- */
@@ -1545,12 +1669,195 @@ document.getElementById('spin-btn').addEventListener('click', () => {
   }, 3900);
 });
 
+/* ---------------- Firebase 실시간 동기화 (Realtime Database REST) ---------------- */
+const FB_URL = "https://darakbang-c035e-default-rtdb.firebaseio.com";
+const SYNC_INTERVAL_MS = 2500;
+
+let lastQuizSig = null;
+let lastResSig = null;
+let lastTalkSig = null;
+let syncBusy = false;
+let syncQueued = false;
+
+function setSyncStatus(ok) {
+  const badge = document.getElementById('sync-badge');
+  if (!badge) return;
+  if (ok) {
+    badge.textContent = '🟢 실시간 공유 중';
+    badge.classList.add('ok');
+    badge.title = 'Firebase 실시간 동기화 연결됨';
+  } else {
+    badge.textContent = '🔄 연결 중';
+    badge.classList.remove('ok');
+    badge.title = 'Firebase 연결을 다시 시도하는 중';
+  }
+}
+
+async function fbRequest(path, options) {
+  const res = await fetch(FB_URL + path, options);
+  if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+  if (res.status === 204) return null;
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+function fbPost(path, body) {
+  return fbRequest(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+}
+
+function fbDelete(path) {
+  return fbRequest(path, { method: 'DELETE' });
+}
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function remoteToSortedList(obj) {
+  if (!obj || typeof obj !== 'object') return [];
+  return Object.keys(obj)
+    .filter(key => obj[key] && typeof obj[key] === 'object')
+    .map(key => Object.assign({}, obj[key], { _id: key }))
+    .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0) || (a._id < b._id ? 1 : -1));
+}
+
+function countRoundVotes(roundObj) {
+  const out = { a: 0, b: 0 };
+  if (roundObj && typeof roundObj === 'object') {
+    Object.keys(roundObj).forEach(key => {
+      const vote = roundObj[key];
+      if (!vote || typeof vote !== 'object') return;
+      if (vote.side === 'a') out.a += 1;
+      else if (vote.side === 'b') out.b += 1;
+    });
+  }
+  return out;
+}
+
+function applyRemote(data) {
+  data = data || {};
+
+  // 1) 심리테스트 결과 보드 — #quiz-stage는 절대 건드리지 않는다
+  const nextQuiz = remoteToSortedList(data.quizBoard);
+  const quizSig = JSON.stringify(nextQuiz);
+  if (quizSig !== lastQuizSig) {
+    lastQuizSig = quizSig;
+    quizBoard = nextQuiz;
+    saveList('quiz_board_v1', quizBoard);
+    renderQuizBoard();
+  }
+
+  // 2) 2027 다짐 벽 — 입력 중인 폼 필드는 절대 건드리지 않는다
+  const nextRes = remoteToSortedList(data.resolutions);
+  const resSig = JSON.stringify(nextRes);
+  if (resSig !== lastResSig) {
+    lastResSig = resSig;
+    resList = nextRes;
+    saveList('resolutions_v1', resList);
+    renderResBoard();
+  }
+
+  // 3) 밸런스 투표 — 라운드별 표 수만 다시 계산
+  const rawVotes = data.balVotes && typeof data.balVotes === 'object' ? data.balVotes : {};
+  balVotes = BALANCE_GAMES.map((_, i) => countRoundVotes(rawVotes[i]));
+  if (pendingVotes.length) {
+    pendingVotes = pendingVotes.filter(p => {
+      if (!p.key) return true; // POST 응답 대기 중
+      const roundVotes = rawVotes[p.round];
+      return !(roundVotes && typeof roundVotes === 'object' && roundVotes[p.key]);
+    });
+  }
+  // 밸런스 패널이 보이고 있고 화면에 보이는 숫자가 실제로 바뀌었을 때만 다시 그림
+  refreshTalkIfChanged();
+}
+
+async function syncNow() {
+  if (syncBusy) { syncQueued = true; return; }
+  syncBusy = true;
+  try {
+    const data = await fbRequest('/.json', { cache: 'no-store' });
+    applyRemote(data);
+    setSyncStatus(true);
+  } catch (e) {
+    setSyncStatus(false);
+  } finally {
+    syncBusy = false;
+    if (syncQueued) {
+      syncQueued = false;
+      syncNow();
+    }
+  }
+}
+
+async function submitVote(side) {
+  const round = balIdx;
+  const entry = { round: round, side: side, key: null };
+  pendingVotes.push(entry);
+  renderTalk(); // 낙관적 +1 표시
+  try {
+    const out = await fbPost('/balVotes/' + round + '.json', { side: side, createdAt: Date.now() });
+    if (out && out.name) {
+      entry.key = out.name;
+    } else {
+      pendingVotes = pendingVotes.filter(p => p !== entry);
+    }
+  } catch (e) {
+    pendingVotes = pendingVotes.filter(p => p !== entry);
+    setSyncStatus(false);
+    renderTalk();
+  }
+  await syncNow();
+}
+
+async function resetRoundVotes(round) {
+  pendingVotes = pendingVotes.filter(p => p.round !== round);
+  balVotes[round] = { a: 0, b: 0 };
+  renderTalk();
+  try {
+    await fbDelete('/balVotes/' + round + '.json');
+  } catch (e) {
+    setSyncStatus(false);
+  }
+  await syncNow();
+}
+
+async function resetAllVotes() {
+  pendingVotes = [];
+  balVotes = BALANCE_GAMES.map(() => ({ a: 0, b: 0 }));
+  renderTalk();
+  try {
+    await fbDelete('/balVotes.json');
+  } catch (e) {
+    setSyncStatus(false);
+  }
+  await syncNow();
+}
+
+function startSync() {
+  setSyncStatus(false);
+  syncNow();
+  setInterval(syncNow, SYNC_INTERVAL_MS);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncNow();
+  });
+}
+
 /* Init */
 renderQuiz();
 renderQuizBoard();
 renderResBoard();
 renderTalk();
 renderWheel();
+startSync();
 </script>
 </body>
 </html>
