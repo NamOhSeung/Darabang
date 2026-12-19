@@ -28,6 +28,7 @@
   --sage: #4B7F5C;
   --sage-soft: rgba(75, 127, 92, 0.15);
   --gold: #C78D24;
+  --liar-red: #B85443;
   --border: rgba(35, 27, 22, 0.12);
   --shadow: 0 12px 32px rgba(35, 27, 22, 0.08);
   --radius: 20px;
@@ -45,6 +46,7 @@
     --sage: #78B48B;
     --sage-soft: rgba(120, 180, 139, 0.18);
     --gold: #E6AD45;
+    --liar-red: #F08A75;
     --border: rgba(245, 236, 224, 0.12);
     --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   }
@@ -178,14 +180,18 @@ body.tv-mode .wrap {
 /* Navigation Tabs */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 20px;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* 5개 탭: 모바일 2열에서 마지막 홀수 탭은 한 줄 전체로 정렬 */
+  .tab-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -683,6 +689,184 @@ textarea.input {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* ---------------- 5. Liar Game ---------------- */
+.liar-me-chip {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.liar-vote-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.liar-guide {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.liar-playing-banner {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--sage-soft));
+  border: 1px solid var(--border);
+  font-size: 1.02rem;
+}
+
+.liar-secret-card {
+  margin-top: 16px;
+  padding: clamp(24px, 4vw, 40px) 20px;
+  border-radius: 22px;
+  border: 2px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent-soft), var(--sage-soft));
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.2s ease;
+}
+
+.liar-secret-card.is-liar {
+  border-color: var(--liar-red);
+  background: linear-gradient(135deg, rgba(184, 84, 67, 0.2), var(--accent-soft));
+}
+
+.liar-secret-label {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  color: var(--ink);
+}
+
+.liar-secret-word {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.2;
+  margin: 10px 0 6px;
+  color: var(--accent);
+  word-break: keep-all;
+}
+
+.liar-secret-card.is-liar .liar-secret-word {
+  color: var(--liar-red);
+}
+
+.liar-secret-topic {
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.liar-player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.liar-player-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.liar-player-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.liar-player-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.liar-player-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 6px 16px rgba(217, 105, 43, 0.22);
+}
+
+.liar-player-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.liar-player-btn .liar-votes {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.liar-reveal-card {
+  text-align: center;
+  background: linear-gradient(135deg, var(--accent-soft), var(--sage-soft));
+  border: 2px solid var(--accent);
+}
+
+.liar-reveal-label {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  color: var(--ink);
+}
+
+.liar-reveal-sub {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.liar-reveal-name {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.2;
+  color: var(--accent);
+  margin: 6px 0 10px;
+}
+
+.liar-reveal-word {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+}
+
+.liar-reveal-tally {
+  margin-top: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.name-chip.liar-is-liar {
+  border-color: var(--liar-red);
+  background: rgba(184, 84, 67, 0.16);
+  font-weight: 800;
+}
+
+select.input {
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -709,6 +893,7 @@ textarea.input {
     <button class="tab-btn" data-tab="res" type="button">✍️ 2027 다짐 카드</button>
     <button class="tab-btn" data-tab="talk" type="button">⚖️ 밸런스 &amp; 나눔</button>
     <button class="tab-btn" data-tab="wheel" type="button">🎡 발표 순서 룰렛</button>
+    <button class="tab-btn" data-tab="liar" type="button">🕵️ 라이어 게임</button>
   </nav>
 
   <!-- 1. 2027 심리테스트 -->
@@ -838,6 +1023,23 @@ textarea.input {
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- 5. 라이어 게임 -->
+  <section class="panel" id="panel-liar">
+    <div class="card">
+      <div class="section-head">
+        <h2>🕵️ 다락방 라이어 게임</h2>
+        <span class="pill" id="liar-me-badge">참여 전</span>
+      </div>
+      <p style="margin:0 0 12px;color:var(--ink-soft);">다들 같은 제시어를 받지만, 딱 한 명만 제시어를 모르는 <strong>라이어</strong>! 각자 폰으로 참여하고, 제시어는 다른 사람이 못 보게 몰래 확인하세요.</p>
+      <div class="row-actions">
+        <input class="input" id="liar-name-input" placeholder="내 이름 또는 별명 (최대 16자)" maxlength="16" autocomplete="off">
+        <button class="btn" id="liar-join-btn" type="button">🙋 게임 참여</button>
+      </div>
+      <p id="liar-me-msg" style="margin:8px 0 0;font-size:0.9rem;color:var(--sage);display:none;"></p>
+    </div>
+    <div id="liar-stage"></div>
   </section>
 </div>
 
@@ -1669,6 +1871,534 @@ document.getElementById('spin-btn').addEventListener('click', () => {
   }, 3900);
 });
 
+/* ---------------- 5. LIAR GAME (Firebase /liar) ---------------- */
+const LIAR_TOPICS = {
+  '음식·카페': ['삼겹살', '떡볶이', '치킨', '마라탕', '붕어빵', '아이스 아메리카노', '김치찌개', '짜장면', '파스타', '라면', '피자', '딸기케이크'],
+  '일상·취미': ['캠핑', '유튜브', '넷플릭스', '다이어트', '헬스장', '노래방', '드라이브', '쇼핑', '낮잠', '등산', '사진찍기', '보드게임'],
+  '장소·사물': ['엘리베이터', '지하철', '편의점', '알람시계', '우산', '선풍기', '에어팟', '냉장고', '거울', '백화점', '공항', '도서관'],
+  '동물': ['강아지', '고양이', '판다', '펭귄', '토끼', '사자', '돌고래', '호랑이', '부엉이', '코끼리']
+};
+
+let liarState = { players: [], game: null };
+let lastLiarSig = null;
+let liarSecretVisible = false; // 이 폰에서 제시어/라이어 카드를 펼쳐 놓았는지 (로컬 상태)
+let liarSecretAt = null;       // 어느 판(startedAt)의 제시어를 펼쳐 놓았는지
+let liarVoteChoice = null;     // 이 폰에서 고른 지목 대상 이름
+let liarTopicChoice = '';      // '' = 전체 랜덤
+let liarBusy = false;
+
+function getMyLiarName() {
+  try { return sessionStorage.getItem('myLiarName') || ''; } catch (e) { return ''; }
+}
+function setMyLiarName(name) {
+  try {
+    if (name) sessionStorage.setItem('myLiarName', name);
+    else sessionStorage.removeItem('myLiarName');
+  } catch (e) {}
+}
+function getMyLiarId() {
+  try { return sessionStorage.getItem('myLiarId') || ''; } catch (e) { return ''; }
+}
+function setMyLiarId(id) {
+  try {
+    if (id) sessionStorage.setItem('myLiarId', id);
+    else sessionStorage.removeItem('myLiarId');
+  } catch (e) {}
+}
+
+function showLiarMsg(text, isError) {
+  const el = document.getElementById('liar-me-msg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.style.color = isError ? 'var(--liar-red)' : 'var(--sage)';
+  el.style.display = text ? 'block' : 'none';
+}
+
+function normalizeLiar(raw) {
+  raw = raw && typeof raw === 'object' ? raw : {};
+  const players = [];
+  if (raw.players && typeof raw.players === 'object') {
+    Object.keys(raw.players).forEach(id => {
+      const p = raw.players[id];
+      if (p && typeof p === 'object' && p.name) {
+        players.push({ id: id, name: String(p.name), createdAt: Number(p.createdAt) || 0 });
+      }
+    });
+  }
+  players.sort((a, b) => a.createdAt - b.createdAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+  let game = null;
+  const g = raw.game && typeof raw.game === 'object' ? raw.game : null;
+  if (g && (g.phase === 'playing' || g.phase === 'revealed')) {
+    const votes = {};
+    if (g.votes && typeof g.votes === 'object') {
+      Object.keys(g.votes).forEach(vid => {
+        const v = g.votes[vid];
+        if (v && typeof v === 'object' && v.targetName) votes[vid] = { targetName: String(v.targetName) };
+      });
+    }
+    game = {
+      phase: g.phase,
+      topic: String(g.topic || ''),
+      word: String(g.word || ''),
+      liarId: String(g.liarId || ''),
+      liarName: String(g.liarName || ''),
+      votes: votes,
+      startedAt: Number(g.startedAt) || 0
+    };
+  }
+  return { players: players, game: game };
+}
+
+function findMe() {
+  const id = getMyLiarId();
+  const name = getMyLiarName();
+  if (!id && !name) return null;
+  if (id) {
+    const byId = liarState.players.find(p => p.id === id);
+    if (byId) return byId;
+  }
+  if (name) {
+    const byName = liarState.players.find(p => p.name === name);
+    if (byName) { setMyLiarId(byName.id); return byName; }
+  }
+  return null;
+}
+
+function liarVoteCounts(game) {
+  const counts = {};
+  if (game && game.votes) {
+    Object.keys(game.votes).forEach(vid => {
+      const t = game.votes[vid] && game.votes[vid].targetName;
+      if (t) counts[t] = (counts[t] || 0) + 1;
+    });
+  }
+  return counts;
+}
+
+async function joinLiar() {
+  const inp = document.getElementById('liar-name-input');
+  const btn = document.getElementById('liar-join-btn');
+  if (!inp || !btn || btn.disabled) return;
+  const name = inp.value.trim().replace(/\s+/g, ' ').slice(0, 16);
+  if (!name) { inp.focus(); return; }
+  btn.disabled = true;
+  try {
+    let existing = liarState.players.find(p => p.name === name) || null;
+    if (!existing) {
+      // 최신 명단을 한 번 더 확인한 뒤 참여 (다른 폰에서 막 추가한 같은 이름과 겹치지 않게)
+      try {
+        const fresh = await fbRequest('/liar/players.json', { cache: 'no-store' });
+        if (fresh && typeof fresh === 'object') {
+          const hit = Object.keys(fresh).find(k => fresh[k] && fresh[k].name === name);
+          if (hit) existing = { id: hit, name: name };
+        }
+      } catch (e) {}
+    }
+    let id = existing ? existing.id : null;
+    if (!existing) {
+      const out = await fbPost('/liar/players.json', { name: name, createdAt: Date.now() });
+      id = out && out.name ? out.name : null;
+    }
+    setMyLiarName(name);
+    setMyLiarId(id || '');
+    inp.value = '';
+    showLiarMsg(`🙋 ${name} 님으로 참여했어요! 이 폰은 이제 ${name} 님으로 기억해요.`);
+  } catch (e) {
+    setSyncStatus(false);
+    showLiarMsg('참여 저장에 실패했어요. 잠시 후 다시 눌러주세요.', true);
+  }
+  btn.disabled = false;
+  await syncNow();
+}
+
+async function leaveLiar() {
+  const me = findMe();
+  if (!me) return;
+  try {
+    await fbDelete('/liar/players/' + encodeURIComponent(me.id) + '.json');
+  } catch (e) { setSyncStatus(false); }
+  setMyLiarName('');
+  setMyLiarId('');
+  liarSecretVisible = false;
+  liarSecretAt = null;
+  liarVoteChoice = null;
+  showLiarMsg('🚪 참여를 취소했어요.');
+  await syncNow();
+}
+
+async function removeLiarPlayer(id) {
+  if (!id) return;
+  try {
+    await fbDelete('/liar/players/' + encodeURIComponent(id) + '.json');
+  } catch (e) { setSyncStatus(false); }
+  if (getMyLiarId() === id) {
+    setMyLiarName('');
+    setMyLiarId('');
+  }
+  if (liarState.game && liarState.game.votes && liarState.game.votes[id]) {
+    try { await fbDelete('/liar/game/votes/' + encodeURIComponent(id) + '.json'); } catch (e) {}
+  }
+  await syncNow();
+}
+
+async function startLiarGame() {
+  if (liarBusy) return;
+  const players = liarState.players;
+  if (players.length < 2) {
+    showLiarMsg('🎲 최소 2명 이상 참여해야 게임을 시작할 수 있어요!', true);
+    return;
+  }
+  liarBusy = true;
+  try {
+    const topicKeys = Object.keys(LIAR_TOPICS);
+    const chosenTopic = (liarTopicChoice && LIAR_TOPICS[liarTopicChoice])
+      ? liarTopicChoice
+      : topicKeys[Math.floor(Math.random() * topicKeys.length)];
+    const words = LIAR_TOPICS[chosenTopic];
+    const word = words[Math.floor(Math.random() * words.length)];
+    const liar = players[Math.floor(Math.random() * players.length)];
+    await fbRequest('/liar/game.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phase: 'playing',
+        topic: chosenTopic,
+        word: word,
+        liarId: liar.id,
+        liarName: liar.name,
+        votes: {},
+        startedAt: Date.now()
+      })
+    });
+    liarSecretVisible = false;
+    liarSecretAt = null;
+    liarVoteChoice = null;
+    showLiarMsg(`🎲 역할 배정 완료! 주제는 [${chosenTopic}]! 이제 각자 폰에서 🙈 내 제시어 확인하기를 눌러주세요.`);
+  } catch (e) {
+    setSyncStatus(false);
+    showLiarMsg('게임 시작에 실패했어요. 다시 시도해 주세요.', true);
+  }
+  liarBusy = false;
+  await syncNow();
+}
+
+async function revealLiar() {
+  const game = liarState.game;
+  if (!game || game.phase !== 'playing' || liarBusy) return;
+  liarBusy = true;
+  try {
+    await fbRequest('/liar/game.json', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phase: 'revealed' })
+    });
+    showLiarMsg('🎉 정답을 공개했어요!');
+  } catch (e) {
+    setSyncStatus(false);
+    showLiarMsg('정답 공개에 실패했어요. 다시 시도해 주세요.', true);
+  }
+  liarBusy = false;
+  await syncNow();
+}
+
+async function submitLiarVote() {
+  const me = findMe();
+  const game = liarState.game;
+  if (!me) { showLiarMsg('먼저 내 이름을 선택하거나 게임에 참여해 주세요.', true); return; }
+  if (!game || game.phase !== 'playing') return;
+  if (!liarVoteChoice) { showLiarMsg('라이어라고 생각하는 사람을 먼저 선택해 주세요!', true); return; }
+  if (liarVoteChoice === me.name) { showLiarMsg('자기 자신은 지목할 수 없어요 😅', true); return; }
+  if (liarBusy) return;
+  liarBusy = true;
+  try {
+    await fbRequest('/liar/game/votes/' + encodeURIComponent(me.id) + '.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ targetName: liarVoteChoice })
+    });
+    showLiarMsg(`🗳️ ${liarVoteChoice} 님에게 투표했어요! (변경하려면 다시 선택해 투표)`);
+  } catch (e) {
+    setSyncStatus(false);
+    showLiarMsg('투표 저장에 실패했어요. 다시 시도해 주세요.', true);
+  }
+  liarBusy = false;
+  await syncNow();
+}
+
+async function resetLiarGame() {
+  if (liarBusy) return;
+  liarBusy = true;
+  try {
+    await fbDelete('/liar/game.json');
+  } catch (e) { setSyncStatus(false); }
+  liarSecretVisible = false;
+  liarSecretAt = null;
+  liarVoteChoice = null;
+  liarBusy = false;
+  showLiarMsg('🔄 새 판을 준비했어요. 참여 명단은 그대로 유지돼요!');
+  await syncNow();
+}
+
+async function clearLiarAll() {
+  if (liarBusy) return;
+  if (!confirm('참여 명단과 진행 중인 게임을 모두 초기화할까요?')) return;
+  liarBusy = true;
+  try {
+    await fbDelete('/liar/game.json');
+    await fbDelete('/liar/players.json');
+  } catch (e) { setSyncStatus(false); }
+  setMyLiarName('');
+  setMyLiarId('');
+  liarSecretVisible = false;
+  liarSecretAt = null;
+  liarVoteChoice = null;
+  liarBusy = false;
+  showLiarMsg('🧹 명단과 게임을 모두 초기화했어요.');
+  await syncNow();
+}
+
+function renderLiarStage() {
+  const stage = document.getElementById('liar-stage');
+  if (!stage) return;
+  const players = liarState.players;
+  const game = liarState.game;
+  const phase = game ? game.phase : 'lobby';
+  const me = findMe();
+
+  const badge = document.getElementById('liar-me-badge');
+  if (badge) badge.textContent = me ? ('🙋 ' + me.name) : '참여 전';
+
+  // 사라진 사람을 지목 대상으로 고른 상태면 초기화
+  if (liarVoteChoice && !players.some(p => p.name === liarVoteChoice)) liarVoteChoice = null;
+
+  const votes = liarVoteCounts(game);
+  const myVote = (me && game && game.votes && game.votes[me.id]) ? game.votes[me.id].targetName : '';
+  if (phase === 'playing' && !liarVoteChoice && myVote) liarVoteChoice = myVote;
+
+  const phaseLabel = phase === 'playing' ? '🕵️ 게임 진행 중' : phase === 'revealed' ? '🎉 정답 공개' : '🪑 대기 중';
+  let html = '';
+
+  if (phase === 'revealed') {
+    const totalVotes = Object.keys(game.votes).length;
+    let topName = '', topCount = 0;
+    Object.keys(votes).forEach(n => { if (votes[n] > topCount) { topCount = votes[n]; topName = n; } });
+    const caught = topName === game.liarName && topCount > 0;
+    html += `
+      <div class="card liar-reveal-card">
+        <div class="liar-reveal-label">🎉 정답 공개!</div>
+        <div class="liar-reveal-sub">이번 판의 라이어는 바로…</div>
+        <div class="liar-reveal-name">🕵️ ${escapeHtml(game.liarName)}</div>
+        <div class="liar-reveal-word">📝 제시어: <strong>${escapeHtml(game.word)}</strong></div>
+        <div class="liar-secret-topic">주제: ${escapeHtml(game.topic)}</div>
+        <div class="liar-reveal-tally">${totalVotes === 0
+          ? '아직 아무도 투표하지 않았어요.'
+          : (caught
+              ? `🗳️ 다수의 지목을 받았어요! ${escapeHtml(game.liarName)} 님 ${topCount}표`
+              : `🗳️ 가장 많은 표는 ${escapeHtml(topName)} 님이 받았어요 (${topCount}표) — 라이어를 놓쳤네요 😆`)}</div>
+        <div class="chip-list" style="justify-content:center;margin-top:14px;">
+          ${players.map(p => `<span class="name-chip${p.name === game.liarName ? ' liar-is-liar' : ''}">${escapeHtml(p.name)} · ${votes[p.name] || 0}표</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // 참여 명단
+  html += `
+    <div class="card">
+      <div class="section-head">
+        <h2>👥 참여 명단 <span class="pill sage" style="margin-left:6px;">${players.length}명</span></h2>
+        ${me ? '<button class="btn secondary" id="liar-leave-btn" type="button">🚪 내 참여 취소</button>' : ''}
+      </div>
+      ${players.length ? `
+        <div class="chip-list">
+          ${players.map(p => `
+            <span class="name-chip${me && p.id === me.id ? ' liar-me-chip' : ''}">
+              ${escapeHtml(p.name)}${me && p.id === me.id ? ' (나)' : ''}
+              ${phase !== 'lobby' && votes[p.name] ? `<span class="liar-vote-badge">${votes[p.name]}표</span>` : ''}
+              <button data-liar-del="${escapeHtml(p.id)}" type="button" aria-label="${escapeHtml(p.name)} 제거" title="명단에서 빼기">×</button>
+            </span>`).join('')}
+        </div>` : '<p style="margin:0;color:var(--ink-soft);">아직 참여한 사람이 없어요. 위에서 이름을 입력하고 <strong>🙋 게임 참여</strong>를 눌러주세요!</p>'}
+    </div>
+  `;
+
+  // 진행자 컨트롤
+  html += `
+    <div class="card">
+      <div class="section-head">
+        <h2>🎛️ 진행자 컨트롤</h2>
+        <span class="pill">${phaseLabel}</span>
+      </div>
+      ${phase === 'lobby' ? `
+        <p class="liar-guide" style="margin-bottom:14px;">
+          <strong>진행 방법</strong> · 1) 각자 폰으로 이름을 넣고 <strong>게임 참여</strong> → 2) 진행자가 주제를 고르고 <strong>🎲 역할 배정</strong> → 3) 각자 폰에서 <strong>🙈 내 제시어 확인</strong> → 4) 한 명씩 돌아가며 제시어에 대해 한마디 → 5) 라이어라고 생각하는 사람에게 <strong>🗳️ 지목 투표</strong> → 6) <strong>🎉 정답 공개</strong>!
+        </p>` : ''}
+      <div class="row-actions" style="align-items:flex-end;">
+        <div class="field" style="flex:1;min-width:190px;">
+          <label for="liar-topic-select">주제 고르기</label>
+          <select class="input" id="liar-topic-select">
+            <option value="">🎲 전체 랜덤</option>
+            ${Object.keys(LIAR_TOPICS).map(t => `<option value="${escapeHtml(t)}"${liarTopicChoice === t ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+          </select>
+        </div>
+        <button class="btn" id="liar-start-btn" type="button" ${players.length < 2 ? 'disabled style="opacity:0.45;"' : ''}>🎲 역할 배정 (게임 시작)</button>
+      </div>
+      ${phase === 'playing' ? `
+        <div class="liar-playing-banner">
+          <div><strong>주제:</strong> ${escapeHtml(game.topic)}</div>
+          <div style="color:var(--ink-soft);font-size:0.92rem;margin-top:4px;">제시어는 이 화면에 나오지 않아요. 각자 폰에서 <strong>🙈 내 제시어 확인하기</strong>를 눌러 몰래 확인하세요!</div>
+        </div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn sage" id="liar-reveal-btn" type="button">🎉 정답 공개</button>
+        </div>` : ''}
+      <div class="row-actions" style="margin-top:12px;">
+        <button class="btn secondary" id="liar-new-round-btn" type="button">🔄 새 판 (명단 유지)</button>
+        <button class="btn secondary" id="liar-clear-btn" type="button">🧹 명단 초기화</button>
+      </div>
+    </div>
+  `;
+
+  // 내 제시어 확인
+  const isLiar = !!(me && game && ((game.liarId && me.id === game.liarId) || (!game.liarId && me.name === game.liarName)));
+  const showSecret = phase === 'playing' && me && liarSecretVisible && liarSecretAt === game.startedAt;
+  html += `
+    <div class="card">
+      <div class="section-head">
+        <h2>🙈 내 제시어 확인</h2>
+        ${me ? `<span class="pill sage">🙋 나: ${escapeHtml(me.name)}</span>` : ''}
+      </div>
+      ${!me ? `
+        <div class="field">
+          <label for="liar-me-select">내 이름 선택 (참여 명단에서 고르기)</label>
+          <select class="input" id="liar-me-select" style="max-width:340px;">
+            <option value="">— 내 이름을 선택하세요 —</option>
+            ${players.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('')}
+          </select>
+          <p style="margin:8px 0 0;font-size:0.88rem;color:var(--ink-soft);">이미 참여했던 이름이면 위에서 고르면 돼요. 이 폰이 내 이름을 기억합니다.</p>
+        </div>` : ''}
+      ${phase === 'playing' ? `
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn" id="liar-secret-btn" type="button" ${!me ? 'disabled style="opacity:0.45;"' : ''}>🙈 내 제시어 확인하기</button>
+        </div>
+        ${showSecret ? `
+          <div class="liar-secret-card${isLiar ? ' is-liar' : ''}">
+            ${isLiar ? `
+              <div class="liar-secret-label">🤫 당신은 라이어입니다!</div>
+              <div class="liar-secret-word">🤫 라이어</div>
+              <div class="liar-secret-topic">주제: ${escapeHtml(game.topic)}</div>
+              <p style="margin:10px 0 0;color:var(--ink-soft);">제시어는 받지 않았어요. 다른 사람들 이야기를 잘 듣고 아는 척 자연스럽게 섞여 보세요!</p>
+            ` : `
+              <div class="liar-secret-label">📝 제시어</div>
+              <div class="liar-secret-word">${escapeHtml(game.word)}</div>
+              <div class="liar-secret-topic">주제: ${escapeHtml(game.topic)}</div>
+            `}
+            <div class="row-actions" style="justify-content:center;margin-top:14px;">
+              <button class="btn secondary" id="liar-hide-btn" type="button">🙈 가리기</button>
+            </div>
+          </div>` : ''}
+      ` : phase === 'revealed' ? '<p style="margin:0;color:var(--ink-soft);">이번 판은 정답이 공개됐어요. 위의 결과를 확인하세요!</p>'
+        : '<p style="margin:0;color:var(--ink-soft);">진행자가 <strong>🎲 역할 배정 (게임 시작)</strong>을 누르면 여기서 제시어를 확인할 수 있어요.</p>'}
+    </div>
+  `;
+
+  // 투표
+  if (phase === 'playing') {
+    html += `
+      <div class="card">
+        <div class="section-head">
+          <h2>🗳️ 라이어 지목 투표</h2>
+          <span class="pill">${Object.keys(game.votes).length}표 접수</span>
+        </div>
+        ${!me ? '<p style="margin:0 0 8px;color:var(--ink-soft);">위에서 내 이름을 먼저 선택하거나 참여해야 투표할 수 있어요.</p>' : ''}
+        <div class="liar-player-grid">
+          ${players.map(p => {
+            const cnt = votes[p.name] || 0;
+            const isMe = !!(me && p.id === me.id);
+            const selected = !isMe && liarVoteChoice === p.name;
+            return `<button class="liar-player-btn${selected ? ' selected' : ''}" data-liar-vote="${escapeHtml(p.name)}" type="button" ${isMe ? 'disabled' : ''}>
+              <span class="liar-player-name">${escapeHtml(p.name)}${isMe ? ' <small>(나)</small>' : ''}</span>
+              <span class="liar-votes">${cnt}표</span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="row-actions" style="margin-top:14px;align-items:center;">
+          <button class="btn" id="liar-vote-btn" type="button" ${(!me || !liarVoteChoice) ? 'disabled style="opacity:0.45;"' : ''}>🗳️ 라이어 지목 투표</button>
+          <span style="color:var(--ink-soft);font-size:0.92rem;">${me && myVote ? `내 투표: <strong>${escapeHtml(myVote)}</strong>` : (liarVoteChoice ? `선택: <strong>${escapeHtml(liarVoteChoice)}</strong>` : '의심되는 사람을 골라주세요!')}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  stage.innerHTML = html;
+
+  // --- 이벤트 연결 ---
+  const byId = (id) => document.getElementById(id);
+
+  const topicSel = byId('liar-topic-select');
+  if (topicSel) topicSel.addEventListener('change', () => { liarTopicChoice = topicSel.value; });
+
+  stage.querySelectorAll('[data-liar-del]').forEach(btn => {
+    btn.addEventListener('click', () => removeLiarPlayer(btn.dataset.liarDel));
+  });
+
+  const leaveBtn = byId('liar-leave-btn');
+  if (leaveBtn) leaveBtn.addEventListener('click', leaveLiar);
+
+  const startBtn = byId('liar-start-btn');
+  if (startBtn) startBtn.addEventListener('click', startLiarGame);
+
+  const revealBtn = byId('liar-reveal-btn');
+  if (revealBtn) revealBtn.addEventListener('click', revealLiar);
+
+  const newRoundBtn = byId('liar-new-round-btn');
+  if (newRoundBtn) newRoundBtn.addEventListener('click', resetLiarGame);
+
+  const clearBtn = byId('liar-clear-btn');
+  if (clearBtn) clearBtn.addEventListener('click', clearLiarAll);
+
+  const meSel = byId('liar-me-select');
+  if (meSel) meSel.addEventListener('change', () => {
+    const p = players.find(x => x.id === meSel.value);
+    if (p) {
+      setMyLiarName(p.name);
+      setMyLiarId(p.id);
+      showLiarMsg(`🙋 ${p.name} 님으로 선택했어요.`);
+      renderLiarStage();
+    }
+  });
+
+  const secretBtn = byId('liar-secret-btn');
+  if (secretBtn) secretBtn.addEventListener('click', () => {
+    const cur = findMe();
+    if (!cur || !liarState.game || liarState.game.phase !== 'playing') return;
+    liarSecretVisible = true;
+    liarSecretAt = liarState.game.startedAt;
+    renderLiarStage();
+  });
+
+  const hideBtn = byId('liar-hide-btn');
+  if (hideBtn) hideBtn.addEventListener('click', () => {
+    liarSecretVisible = false;
+    liarSecretAt = null;
+    renderLiarStage();
+  });
+
+  stage.querySelectorAll('[data-liar-vote]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      liarVoteChoice = btn.dataset.liarVote;
+      renderLiarStage();
+    });
+  });
+
+  const voteBtn = byId('liar-vote-btn');
+  if (voteBtn) voteBtn.addEventListener('click', submitLiarVote);
+}
+
+document.getElementById('liar-join-btn').addEventListener('click', joinLiar);
+document.getElementById('liar-name-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') joinLiar();
+});
+
 /* ---------------- Firebase 실시간 동기화 (Realtime Database REST) ---------------- */
 const FB_URL = "https://darakbang-c035e-default-rtdb.firebaseio.com";
 const SYNC_INTERVAL_MS = 2500;
@@ -1778,6 +2508,16 @@ function applyRemote(data) {
   }
   // 밸런스 패널이 보이고 있고 화면에 보이는 숫자가 실제로 바뀌었을 때만 다시 그림
   refreshTalkIfChanged();
+
+  // 4) 라이어 게임 — liar 상태(명단·게임·투표)가 실제로 바뀐 경우에만 #liar-stage를 다시 그림
+  //    (#liar-name-input은 stage 밖이라 절대 지워지지 않고, 제시어 펼침 상태는 로컬 변수로 유지)
+  const liarObj = data.liar && typeof data.liar === 'object' ? data.liar : {};
+  const liarSig = JSON.stringify(liarObj);
+  if (liarSig !== lastLiarSig) {
+    lastLiarSig = liarSig;
+    liarState = normalizeLiar(liarObj);
+    renderLiarStage();
+  }
 }
 
 async function syncNow() {
@@ -1857,6 +2597,7 @@ renderQuizBoard();
 renderResBoard();
 renderTalk();
 renderWheel();
+renderLiarStage();
 startSync();
 </script>
 </body>
