@@ -718,6 +718,132 @@ textarea.input {
   line-height: 1.7;
 }
 
+.liar-rules-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.liar-rules-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: clamp(16px, 2.4vw, 22px) clamp(20px, 3vw, 32px);
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.liar-rules-toggle:hover {
+  background: var(--surface-2);
+}
+
+.liar-rules-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.liar-rules-chevron {
+  flex: none;
+  font-size: 1.1rem;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.liar-rules-toggle[aria-expanded="true"] .liar-rules-chevron {
+  transform: rotate(180deg);
+}
+
+.liar-rules-body {
+  padding: clamp(16px, 2.4vw, 22px) clamp(20px, 3vw, 32px) clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.liar-rules-body[hidden] {
+  display: none;
+}
+
+.liar-rules-steps {
+  counter-reset: liar-rule;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.liar-rules-steps > li {
+  counter-increment: liar-rule;
+  position: relative;
+  padding: 14px 16px 14px 48px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.liar-rules-steps > li::before {
+  content: counter(liar-rule);
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.liar-rules-steps h3 {
+  margin: 0 0 2px;
+  color: var(--ink);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 400;
+}
+
+.liar-rules-steps p {
+  margin: 0;
+}
+
+.liar-rules-body code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+
+.liar-rules-examples {
+  margin: 6px 0 0;
+  padding-left: 1.15em;
+  display: grid;
+  gap: 2px;
+}
+
+.liar-rules-examples em {
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 700;
+}
+
 .liar-playing-banner {
   margin-top: 14px;
   padding: 14px 16px;
@@ -1027,6 +1153,36 @@ select.input {
 
   <!-- 5. 라이어 게임 -->
   <section class="panel" id="panel-liar">
+    <div class="card liar-rules-card">
+      <button class="liar-rules-toggle" id="liar-rules-toggle" type="button" aria-expanded="false" aria-controls="liar-rules-body">
+        <span id="liar-rules-toggle-label">📖 게임 규칙 보기</span>
+        <span class="liar-rules-chevron" aria-hidden="true">▼</span>
+      </button>
+      <div class="liar-rules-body" id="liar-rules-body" hidden>
+        <ol class="liar-rules-steps">
+          <li>
+            <h3>역할 확인</h3>
+            <p>다 같은 주제(예: 음식)를 받지만 <strong>딱 1명(라이어)</strong>만 제시어를 모릅니다. (예: 시민 = <code>떡볶이</code>, 라이어 = 주제 <code>음식</code>만 앎)</p>
+          </li>
+          <li>
+            <h3>한 명씩 설명 (눈치 싸움!)</h3>
+            <p>너무 대놓고 말하면 라이어가 눈치채고, 너무 모호하면 내가 라이어로 몰려요!</p>
+            <ul class="liar-rules-examples">
+              <li><em>ex) 시민 A</em>: "길거리에서도 팔고 밤에도 생각나요."</li>
+              <li><em>ex) 시민 B</em>: "빨갛고 쫀득해요."</li>
+              <li><em>ex) 라이어</em>: "음... 치즈 추가하면 진짜 맛있죠!"</li>
+            </ul>
+          </li>
+          <li>
+            <h3>승부 방식 (2가지)</h3>
+            <ul class="liar-rules-examples">
+              <li><strong>⚡ 중간 눈치채기</strong>: 라이어가 설명을 듣다가 제시어를 확신하면 <strong>"저 라이어예요! 제시어는 떡볶이!"</strong> 하고 외쳐서 <strong>바로 라이어 승!</strong> (틀리면 시민 승)</li>
+              <li><strong>🗳️ 투표 &amp; 역전 찬스</strong>: 몇 바퀴 돌고 의심 가는 사람에게 투표 → 라이어가 지목돼도 마지막으로 제시어를 맞히면 <strong>라이어 역전승!</strong></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
     <div class="card">
       <div class="section-head">
         <h2>🕵️ 다락방 라이어 게임</h2>
@@ -2588,6 +2744,19 @@ function startSync() {
   setInterval(syncNow, SYNC_INTERVAL_MS);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncNow();
+  });
+}
+
+/* 라이어 게임 규칙 보기 토글 (#liar-stage 밖이라 실시간 동기화로 다시 그려지지 않음) */
+const liarRulesToggle = document.getElementById('liar-rules-toggle');
+const liarRulesBody = document.getElementById('liar-rules-body');
+const liarRulesLabel = document.getElementById('liar-rules-toggle-label');
+if (liarRulesToggle && liarRulesBody) {
+  liarRulesToggle.addEventListener('click', () => {
+    const willOpen = liarRulesToggle.getAttribute('aria-expanded') !== 'true';
+    liarRulesToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    liarRulesBody.hidden = !willOpen;
+    if (liarRulesLabel) liarRulesLabel.textContent = willOpen ? '📖 게임 규칙 접기' : '📖 게임 규칙 보기';
   });
 }
 
