@@ -180,16 +180,22 @@ body.tv-mode .wrap {
 /* Navigation Tabs */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 20px;
+}
+
+@media (max-width: 980px) {
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
   .tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* 5개 탭: 모바일 2열에서 마지막 홀수 탭은 한 줄 전체로 정렬 */
+  /* 6개 탭: 모바일 2열에서 마지막 홀수 탭은 한 줄 전체로 정렬 */
   .tab-btn:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
@@ -199,15 +205,15 @@ body.tv-mode .wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 52px;
-  padding: 12px 14px;
+  padding: 12px 10px;
   border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink-soft);
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
   cursor: pointer;
   transition: all 0.16s ease;
 }
@@ -1637,6 +1643,581 @@ select.input {
   margin: 8px 0 0;
   color: var(--sage);
 }
+
+/* ---------------- 6. 롤링페이퍼 ---------------- */
+.paper-intro {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+.paper-member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .paper-member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.paper-member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 128px;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.paper-member-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(35, 27, 22, 0.12);
+}
+
+.paper-member-card:active {
+  transform: scale(0.98);
+}
+
+.paper-member-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--note-bg, #FFF3B0);
+  color: #33271F;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.25rem;
+  box-shadow: 0 3px 8px rgba(35, 27, 22, 0.12);
+}
+
+.paper-member-name {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.paper-member-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.paper-member-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.paper-member-count.has-notes {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.paper-member-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.paper-member-status.is-open {
+  color: var(--sage);
+}
+
+.paper-member-open-hint {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+
+/* 멤버 보드 */
+.paper-board-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.paper-board-title h2 {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  font-weight: 400;
+}
+
+.paper-board-title h2 small {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.paper-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 16px;
+}
+
+.paper-switch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.paper-switch-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.paper-switch-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFDF9;
+}
+
+.paper-switch-count {
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+/* 쪽지 작성 */
+.paper-compose {
+  display: grid;
+  gap: 14px;
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.paper-compose .field {
+  margin: 0;
+}
+
+.paper-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.paper-label-row label {
+  margin: 0;
+}
+
+.paper-required {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.paper-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-count.is-near {
+  color: var(--accent);
+}
+
+.paper-sender-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paper-sender-btn {
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.paper-sender-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.paper-sender-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.paper-sender-btn.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFDF9;
+  box-shadow: 0 4px 12px rgba(217, 105, 43, 0.25);
+}
+
+.paper-sender-btn.is-self,
+.paper-sender-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.paper-sender-btn.is-custom.selected {
+  background: var(--sage);
+  border-color: var(--sage);
+  box-shadow: 0 4px 12px rgba(75, 127, 92, 0.25);
+}
+
+.paper-custom-sender {
+  margin-top: 8px;
+}
+
+.paper-custom-sender[hidden] {
+  display: none;
+}
+
+.paper-custom-sender .input {
+  width: 100%;
+  max-width: 260px;
+}
+
+.paper-inline-msg {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.paper-inline-msg[hidden],
+.paper-submit-msg[hidden],
+.paper-empty[hidden] {
+  display: none;
+}
+
+/* 색깔 고르기 */
+.paper-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paper-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 13px 6px 8px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.paper-swatch:hover {
+  transform: translateY(-1px);
+}
+
+.paper-swatch:active {
+  transform: scale(0.96);
+}
+
+.paper-swatch-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px 9px 9px 3px;
+  background: var(--note-bg, #FFF3B0);
+  box-shadow: inset 0 0 0 1px rgba(35, 27, 22, 0.12), 0 2px 5px rgba(35, 27, 22, 0.14);
+}
+
+.paper-swatch.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.paper-swatch.selected .paper-swatch-label::after {
+  content: ' ✓';
+  color: var(--accent);
+}
+
+.paper-textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 14px 16px;
+  border-radius: 6px 16px 12px 16px;
+  border: 1px solid rgba(51, 39, 31, 0.18);
+  background: #FFF2A8;
+  color: #33271F;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  box-shadow: 0 4px 12px rgba(35, 27, 22, 0.1);
+  transition: background 0.2s ease, box-shadow 0.15s ease;
+}
+
+.paper-textarea::placeholder {
+  color: rgba(51, 39, 31, 0.48);
+}
+
+.paper-textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 4px 12px rgba(35, 27, 22, 0.12);
+}
+
+.paper-compose-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.paper-submit-msg {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sage);
+}
+
+.paper-submit-msg.is-error {
+  color: var(--accent);
+}
+
+/* 붙은 쪽지들 */
+.paper-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 4px;
+}
+
+.paper-board-head h3 {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.paper-blind-hint {
+  margin: 0 0 2px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.paper-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 22px 16px;
+  margin-top: 16px;
+  padding: 10px 4px 6px;
+}
+
+@media (max-width: 520px) {
+  .paper-notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .paper-notes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.paper-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+  padding: 18px 14px 16px;
+  border-radius: 4px 14px 10px 14px;
+  background: var(--note-bg, #FFF2A8);
+  color: #33271F;
+  box-shadow: 0 8px 18px rgba(35, 27, 22, 0.16), inset 0 -14px 22px rgba(0, 0, 0, 0.035);
+  transform: rotate(var(--note-tilt, 0deg));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow-wrap: anywhere;
+}
+
+.paper-note::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 46px;
+  height: 17px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 253, 248, 0.72);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(35, 27, 22, 0.14);
+}
+
+.paper-note:hover,
+.paper-note:focus-within {
+  transform: rotate(0deg) translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 24px rgba(35, 27, 22, 0.2), inset 0 -14px 22px rgba(0, 0, 0, 0.035);
+  z-index: 2;
+}
+
+.paper-note-from {
+  margin: 0;
+  padding-right: 26px;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 1rem;
+  color: rgba(51, 39, 31, 0.82);
+}
+
+.paper-note-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.paper-note-sealed {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 14px 8px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(51, 39, 31, 0.28);
+  background: rgba(255, 255, 255, 0.34);
+  color: rgba(51, 39, 31, 0.72);
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  user-select: none;
+}
+
+.paper-note-sealed .paper-seal-icon {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.paper-note-sealed small {
+  font-size: 0.76rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.paper-note-del {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.6);
+  color: rgba(51, 39, 31, 0.55);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.paper-note-del:hover {
+  opacity: 1;
+  background: #FFFDF8;
+  color: #B85443;
+}
+
+.paper-note-del:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.paper-empty {
+  margin: 18px 0 4px;
+  padding: 26px 16px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--border);
+  color: var(--ink-soft);
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
 </style>
 </head>
 <body>
@@ -1664,6 +2245,7 @@ select.input {
     <button class="tab-btn" data-tab="talk" type="button">⚖️ 밸런스 &amp; 나눔</button>
     <button class="tab-btn" data-tab="wheel" type="button">🎡 발표 순서 룰렛</button>
     <button class="tab-btn" data-tab="liar" type="button">🕵️ 라이어 게임</button>
+    <button class="tab-btn" data-tab="paper" type="button">💌 롤링페이퍼</button>
   </nav>
 
   <!-- 1. 은사 발견 -->
@@ -1838,6 +2420,74 @@ select.input {
       <p id="liar-me-msg" style="margin:8px 0 0;font-size:0.9rem;color:var(--sage);display:none;"></p>
     </div>
     <div id="liar-stage"></div>
+  </section>
+
+  <!-- 6. 롤링페이퍼 -->
+  <section class="panel" id="panel-paper">
+    <div class="card" id="paper-overview-card">
+      <div class="section-head">
+        <h2>💌 다락방 롤링페이퍼</h2>
+        <div class="row-actions">
+          <span class="pill" id="paper-total-count">쪽지 0개</span>
+          <button class="btn" id="paper-global-toggle" type="button">🔓 전체 공개</button>
+        </div>
+      </div>
+      <p class="paper-intro">순원 7명에게 마음을 담은 쪽지를 붙여 주세요. 이름을 누르면 그 사람의 쪽지판이 열려요. 붙은 쪽지는 기본으로 <strong>🔒 가려진 상태</strong>라서 보낸 사람 이름만 보이고, 다 모인 뒤 <strong>공개</strong>를 누르면 모두 함께 읽을 수 있어요.</p>
+      <div class="paper-member-grid" id="paper-member-grid"></div>
+    </div>
+
+    <div class="card" id="paper-board-card" hidden>
+      <div class="section-head">
+        <div class="paper-board-title">
+          <button class="btn secondary" id="paper-back-btn" type="button">← 전체 보기</button>
+          <h2>💌 <span id="paper-board-name">주송</span> <small>받은 쪽지 <span id="paper-board-count">0</span>개</small></h2>
+        </div>
+        <button class="btn sage" id="paper-member-toggle" type="button">🔓 이 사람 쪽지 공개</button>
+      </div>
+
+      <div class="paper-switch-row" id="paper-switch-row" aria-label="순원 바꾸기"></div>
+
+      <div class="paper-compose" id="paper-compose">
+        <div class="field">
+          <div class="paper-label-row">
+            <label id="paper-sender-label">보낸 사람 <span class="paper-required">필수</span></label>
+          </div>
+          <div class="paper-sender-btns" id="paper-sender-btns" role="group" aria-labelledby="paper-sender-label"></div>
+          <div class="paper-custom-sender" id="paper-custom-sender-wrap" hidden>
+            <input class="input" id="paper-sender-custom" type="text" maxlength="12" placeholder="보낸 사람 이름을 직접 써 주세요" aria-label="보낸 사람 이름 직접 입력" autocomplete="off">
+          </div>
+          <p class="paper-inline-msg" id="paper-sender-msg" hidden></p>
+        </div>
+
+        <div class="field">
+          <div class="paper-label-row">
+            <label id="paper-color-label">쪽지 색깔</label>
+          </div>
+          <div class="paper-color-row" id="paper-color-row" role="group" aria-labelledby="paper-color-label"></div>
+        </div>
+
+        <div class="field">
+          <div class="paper-label-row">
+            <label for="paper-text">하고 싶은 말</label>
+            <span class="paper-count" id="paper-count-label">0 / 250</span>
+          </div>
+          <textarea class="paper-textarea" id="paper-text" maxlength="250" placeholder="따뜻한 말 한마디를 적어 주세요 💌"></textarea>
+        </div>
+
+        <div class="paper-compose-actions">
+          <button class="btn" id="paper-submit-btn" type="button">📌 쪽지 붙이기</button>
+          <span class="paper-submit-msg" id="paper-submit-msg" role="status" hidden></span>
+        </div>
+      </div>
+
+      <div class="paper-board-head">
+        <h3>붙은 쪽지</h3>
+        <span class="pill" id="paper-reveal-state-pill">🔒 가려진 상태</span>
+      </div>
+      <p class="paper-blind-hint" id="paper-blind-hint">지금은 쪽지 내용이 가려져 있어요. 보낸 사람 이름만 보이고, 공개하면 내용이 보여요.</p>
+      <div class="paper-notes-grid" id="paper-notes-grid"></div>
+      <p class="paper-empty" id="paper-empty">아직 붙은 쪽지가 없어요. 첫 번째 쪽지를 남겨 주세요! 💌</p>
+    </div>
   </section>
 </div>
 
@@ -3456,6 +4106,540 @@ document.getElementById('liar-name-input').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') joinLiar();
 });
 
+/* ---------------- 6. 롤링페이퍼 (Firebase /rollingPaper) ---------------- */
+const PAPER_MEMBERS = ['주송', '태성', '우민', '재하', '오승', '다희', '정훈'];
+const PAPER_MAX_LEN = 250;
+const PAPER_COLORS = [
+  { id: 'yellow', label: '노랑', bg: '#FFF2A8' },
+  { id: 'pink', label: '핑크', bg: '#FFD3DF' },
+  { id: 'mint', label: '민트', bg: '#C6F0DC' },
+  { id: 'lavender', label: '라벤더', bg: '#E2D6FA' },
+  { id: 'sky', label: '하늘', bg: '#C9E6FB' },
+  { id: 'peach', label: '피치', bg: '#FFD9BF' }
+];
+
+function paperColorOf(id) {
+  return PAPER_COLORS.find(c => c.id === id) || PAPER_COLORS[0];
+}
+
+let paperNotes = {};
+PAPER_MEMBERS.forEach(m => { paperNotes[m] = []; });
+let paperRevealed = {};
+PAPER_MEMBERS.forEach(m => { paperRevealed[m] = false; });
+let paperCurrentMember = null;
+let paperSender = '';
+let paperSenderIsCustom = false;
+let paperColor = PAPER_COLORS[0].id;
+let paperDrafts = {};
+let paperSending = false;
+let paperRevealBusy = false;
+let paperMsgTimer = null;
+let paperPendingDeletes = new Set();
+let lastPaperSig = null;
+let lastPaperSenderSig = null;
+
+(function loadPaperPrefs() {
+  try {
+    const s = (localStorage.getItem('paper_sender_v1') || '').trim().slice(0, 12);
+    if (s) {
+      paperSender = s;
+      paperSenderIsCustom = PAPER_MEMBERS.indexOf(s) === -1;
+    }
+    const c = localStorage.getItem('paper_color_v1') || '';
+    if (PAPER_COLORS.some(col => col.id === c)) paperColor = c;
+  } catch (e) {}
+})();
+
+function savePaperPrefs() {
+  try {
+    const s = (paperSender || '').trim();
+    if (s) localStorage.setItem('paper_sender_v1', s);
+    else localStorage.removeItem('paper_sender_v1');
+    localStorage.setItem('paper_color_v1', paperColor);
+  } catch (e) {}
+}
+
+function paperActiveSender() {
+  const s = (paperSender || '').trim();
+  if (!s) return '';
+  if (!paperSenderIsCustom && s === paperCurrentMember) return '';
+  return s;
+}
+
+function paperTotalCount() {
+  return PAPER_MEMBERS.reduce((sum, m) => sum + ((paperNotes[m] || []).length), 0);
+}
+
+function paperNoteHtml(note, member, revealed) {
+  const pal = paperColorOf(note.color);
+  const tilt = Math.max(-6, Math.min(6, Number(note.tilt) || 0));
+  const fromName = escapeHtml(note.from || '익명');
+  const body = revealed
+    ? `<p class="paper-note-text">${escapeHtml(note.text)}</p>`
+    : `<div class="paper-note-sealed"><span class="paper-seal-icon" aria-hidden="true">💌</span><span>봉인된 쪽지</span><small>공개되면 내용이 보여요</small></div>`;
+  return `
+    <article class="paper-note${revealed ? '' : ' is-sealed'}" style="--note-bg:${pal.bg};--note-tilt:${tilt}deg;" data-paper-note-id="${escapeHtml(note._id)}">
+      <button class="paper-note-del" data-paper-del="${escapeHtml(note._id)}" type="button" aria-label="${fromName} 님이 남긴 쪽지 삭제" title="쪽지 삭제">✕</button>
+      <p class="paper-note-from">from. ${fromName}</p>
+      ${body}
+    </article>`;
+}
+
+function renderPaperOverview() {
+  const totalEl = document.getElementById('paper-total-count');
+  if (totalEl) totalEl.textContent = '쪽지 ' + paperTotalCount() + '개';
+
+  const globalBtn = document.getElementById('paper-global-toggle');
+  if (globalBtn) {
+    const allOpen = PAPER_MEMBERS.every(m => !!paperRevealed[m]);
+    globalBtn.textContent = allOpen ? '🔒 전체 가리기' : '🔓 전체 공개';
+    globalBtn.className = 'btn' + (allOpen ? ' secondary' : '');
+    globalBtn.disabled = paperRevealBusy;
+  }
+
+  const grid = document.getElementById('paper-member-grid');
+  if (!grid) return;
+  grid.innerHTML = PAPER_MEMBERS.map((m, i) => {
+    const n = (paperNotes[m] || []).length;
+    const open = !!paperRevealed[m];
+    const pal = PAPER_COLORS[i % PAPER_COLORS.length];
+    return `
+      <button class="paper-member-card" data-paper-member="${escapeHtml(m)}" type="button" aria-label="${escapeHtml(m)} 님 쪽지판 열기">
+        <span class="paper-member-open-hint" aria-hidden="true">→</span>
+        <span class="paper-member-avatar" style="--note-bg:${pal.bg};" aria-hidden="true">${escapeHtml(m.charAt(0))}</span>
+        <span class="paper-member-name">${escapeHtml(m)}</span>
+        <span class="paper-member-meta">
+          <span class="paper-member-count${n ? ' has-notes' : ''}">받은 쪽지 ${n}개</span>
+          <span class="paper-member-status${open ? ' is-open' : ''}">${open ? '🔓 공개 중' : '🔒 가려짐'}</span>
+        </span>
+      </button>`;
+  }).join('');
+}
+
+function renderPaperSenderButtons() {
+  const wrap = document.getElementById('paper-sender-btns');
+  if (!wrap) return;
+  const sig = JSON.stringify([paperCurrentMember, paperSender, paperSenderIsCustom]);
+  if (sig === lastPaperSenderSig) return;
+  lastPaperSenderSig = sig;
+
+  const customWrap = document.getElementById('paper-custom-sender-wrap');
+  if (customWrap) customWrap.hidden = !paperSenderIsCustom;
+  const customInput = document.getElementById('paper-sender-custom');
+  if (customInput) {
+    if (paperSenderIsCustom) {
+      if (customInput.value !== paperSender) customInput.value = paperSender;
+    } else if (customInput.value) {
+      customInput.value = '';
+    }
+  }
+  const active = paperActiveSender();
+  wrap.innerHTML = PAPER_MEMBERS.map(m => {
+    const isSelf = m === paperCurrentMember;
+    const sel = !paperSenderIsCustom && active === m;
+    return `<button class="paper-sender-btn${sel ? ' selected' : ''}${isSelf ? ' is-self' : ''}" data-paper-sender="${escapeHtml(m)}" type="button"${isSelf ? ' disabled aria-disabled="true" title="받는 사람과 같은 이름이에요"' : ''} aria-pressed="${sel ? 'true' : 'false'}">${escapeHtml(m)}</button>`;
+  }).join('') + `<button class="paper-sender-btn is-custom${paperSenderIsCustom ? ' selected' : ''}" data-paper-sender-custom="1" type="button" aria-pressed="${paperSenderIsCustom ? 'true' : 'false'}">✏️ 직접 입력</button>`;
+}
+
+function updatePaperColorUI() {
+  document.querySelectorAll('#paper-color-row .paper-swatch').forEach(btn => {
+    const on = btn.dataset.paperColor === paperColor;
+    btn.classList.toggle('selected', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const ta = document.getElementById('paper-text');
+  if (ta) ta.style.background = paperColorOf(paperColor).bg;
+}
+
+function renderPaperColors() {
+  const row = document.getElementById('paper-color-row');
+  if (!row) return;
+  row.innerHTML = PAPER_COLORS.map(c => `
+    <button class="paper-swatch" data-paper-color="${escapeHtml(c.id)}" type="button" style="--note-bg:${c.bg};" aria-pressed="false">
+      <span class="paper-swatch-dot" aria-hidden="true"></span>
+      <span class="paper-swatch-label">${escapeHtml(c.label)}</span>
+    </button>`).join('');
+  updatePaperColorUI();
+}
+
+function updatePaperCount() {
+  const ta = document.getElementById('paper-text');
+  const label = document.getElementById('paper-count-label');
+  if (!ta || !label) return;
+  const len = ta.value.length;
+  label.textContent = len + ' / ' + PAPER_MAX_LEN;
+  label.classList.toggle('is-near', len >= PAPER_MAX_LEN - 20);
+}
+
+function renderPaperBoard() {
+  const overview = document.getElementById('paper-overview-card');
+  const board = document.getElementById('paper-board-card');
+  if (!overview || !board) return;
+  const open = !!paperCurrentMember;
+  overview.hidden = open;
+  board.hidden = !open;
+
+  const switchRow = document.getElementById('paper-switch-row');
+  if (switchRow) {
+    switchRow.innerHTML = PAPER_MEMBERS.map(m => {
+      const n = (paperNotes[m] || []).length;
+      const on = m === paperCurrentMember;
+      return `<button class="paper-switch-chip${on ? ' active' : ''}" data-paper-switch="${escapeHtml(m)}" type="button" aria-pressed="${on ? 'true' : 'false'}">${escapeHtml(m)} <span class="paper-switch-count">${n}</span></button>`;
+    }).join('');
+  }
+  if (!open) return;
+
+  const m = paperCurrentMember;
+  const notes = paperNotes[m] || [];
+  const revealed = !!paperRevealed[m];
+
+  const nameEl = document.getElementById('paper-board-name');
+  if (nameEl) nameEl.textContent = m;
+  const countEl = document.getElementById('paper-board-count');
+  if (countEl) countEl.textContent = String(notes.length);
+
+  const toggleBtn = document.getElementById('paper-member-toggle');
+  if (toggleBtn) {
+    toggleBtn.textContent = revealed ? '🔒 다시 가리기' : '🔓 이 사람 쪽지 공개';
+    toggleBtn.className = 'btn ' + (revealed ? 'secondary' : 'sage');
+    toggleBtn.disabled = paperRevealBusy;
+  }
+
+  const statePill = document.getElementById('paper-reveal-state-pill');
+  if (statePill) statePill.textContent = revealed ? '🔓 공개 중' : '🔒 가려진 상태';
+  const hint = document.getElementById('paper-blind-hint');
+  if (hint) {
+    hint.textContent = revealed
+      ? '지금은 쪽지 내용이 모두에게 보여요. 다 읽은 뒤 다시 가리면 봉인 상태로 돌아가요.'
+      : '지금은 쪽지 내용이 가려져 있어요. 보낸 사람 이름만 보이고, 공개하면 내용이 보여요.';
+  }
+
+  renderPaperSenderButtons();
+
+  const grid = document.getElementById('paper-notes-grid');
+  if (grid) grid.innerHTML = notes.map(n => paperNoteHtml(n, m, revealed)).join('');
+  const emptyEl = document.getElementById('paper-empty');
+  if (emptyEl) emptyEl.hidden = notes.length > 0;
+}
+
+function renderPaper() {
+  renderPaperOverview();
+  renderPaperBoard();
+}
+
+function showPaperSubmitMsg(text, isError) {
+  const el = document.getElementById('paper-submit-msg');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('is-error', !!isError);
+  el.hidden = false;
+  if (paperMsgTimer) { clearTimeout(paperMsgTimer); paperMsgTimer = null; }
+  if (!isError) {
+    paperMsgTimer = setTimeout(() => {
+      const cur = document.getElementById('paper-submit-msg');
+      if (cur) cur.hidden = true;
+      paperMsgTimer = null;
+    }, 3000);
+  }
+}
+
+function hidePaperSubmitMsg() {
+  const el = document.getElementById('paper-submit-msg');
+  if (el) el.hidden = true;
+  if (paperMsgTimer) { clearTimeout(paperMsgTimer); paperMsgTimer = null; }
+}
+
+function showPaperSenderMsg(text) {
+  const el = document.getElementById('paper-sender-msg');
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = false;
+}
+
+function hidePaperSenderMsg() {
+  const el = document.getElementById('paper-sender-msg');
+  if (el) el.hidden = true;
+}
+
+function savePaperDraft() {
+  if (!paperCurrentMember) return;
+  const ta = document.getElementById('paper-text');
+  paperDrafts[paperCurrentMember] = { text: ta ? ta.value : '', color: paperColor };
+}
+
+function openPaperMember(member) {
+  if (PAPER_MEMBERS.indexOf(member) === -1) return;
+  if (paperCurrentMember === member) return;
+  savePaperDraft();
+  paperCurrentMember = member;
+  const draft = paperDrafts[member];
+  const ta = document.getElementById('paper-text');
+  if (ta) ta.value = draft ? draft.text : '';
+  if (draft && draft.color && PAPER_COLORS.some(c => c.id === draft.color)) paperColor = draft.color;
+  hidePaperSubmitMsg();
+  hidePaperSenderMsg();
+  updatePaperCount();
+  updatePaperColorUI();
+  renderPaperSenderButtons();
+  renderPaper();
+  const board = document.getElementById('paper-board-card');
+  if (board && board.scrollIntoView) board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closePaperBoard() {
+  savePaperDraft();
+  paperCurrentMember = null;
+  hidePaperSubmitMsg();
+  hidePaperSenderMsg();
+  renderPaper();
+  const overview = document.getElementById('paper-overview-card');
+  if (overview && overview.scrollIntoView) overview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function submitPaperNote() {
+  if (!paperCurrentMember || paperSending) return;
+  const member = paperCurrentMember;
+  const ta = document.getElementById('paper-text');
+  const text = (ta ? ta.value : '').trim();
+  const from = paperActiveSender();
+  hidePaperSubmitMsg();
+
+  if (!from) {
+    showPaperSenderMsg(paperSenderIsCustom ? '⚠️ 보낸 사람 이름을 꼭 적어 주세요. (필수)' : '⚠️ 보낸 사람을 먼저 골라 주세요! (필수)');
+    if (paperSenderIsCustom) {
+      const inp = document.getElementById('paper-sender-custom');
+      if (inp) inp.focus();
+    } else {
+      const first = document.querySelector('#paper-sender-btns .paper-sender-btn:not(:disabled)');
+      if (first) first.focus();
+    }
+    return;
+  }
+  if (from.length > 12) {
+    showPaperSenderMsg('⚠️ 보낸 사람 이름은 12자까지 쓸 수 있어요.');
+    return;
+  }
+  if (from === member) {
+    showPaperSenderMsg('⚠️ 받는 사람과 같은 이름에는 쪽지를 붙일 수 없어요.');
+    return;
+  }
+  hidePaperSenderMsg();
+  if (!text) {
+    showPaperSubmitMsg('쪽지에 하고 싶은 말을 적어 주세요.', true);
+    if (ta) ta.focus();
+    return;
+  }
+  if (text.length > PAPER_MAX_LEN) {
+    showPaperSubmitMsg('쪽지는 ' + PAPER_MAX_LEN + '자까지 붙일 수 있어요.', true);
+    return;
+  }
+
+  const btn = document.getElementById('paper-submit-btn');
+  const payload = {
+    from: from,
+    text: text,
+    color: paperColorOf(paperColor).id,
+    tilt: Math.round((Math.random() * 6 - 3) * 10) / 10,
+    createdAt: Date.now()
+  };
+
+  paperSending = true;
+  if (btn) { btn.disabled = true; btn.textContent = '붙이는 중…'; }
+  try {
+    await fbPost('/rollingPaper/notes/' + encodeURIComponent(member) + '.json', payload);
+  } catch (e) {
+    paperSending = false;
+    if (btn) { btn.disabled = false; btn.textContent = '📌 쪽지 붙이기'; }
+    setSyncStatus(false);
+    showPaperSubmitMsg('쪽지를 붙이지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+    return;
+  }
+  paperSending = false;
+  if (btn) { btn.disabled = false; btn.textContent = '📌 쪽지 붙이기'; }
+  if (paperSender !== from) paperSender = from;
+  savePaperPrefs();
+  if (ta) ta.value = '';
+  paperDrafts[member] = { text: '', color: paperColor };
+  updatePaperCount();
+  renderPaperSenderButtons();
+  showPaperSubmitMsg('쪽지를 붙였어요! 💌', false);
+  syncNow();
+  await waitSyncIdle(3000);
+}
+
+async function deletePaperNote(member, id) {
+  if (!member || !id || PAPER_MEMBERS.indexOf(member) === -1) return;
+  if (!window.confirm(member + ' 님 쪽지판에서 이 쪽지를 삭제할까요?')) return;
+  const prev = paperNotes[member] || [];
+  paperNotes[member] = prev.filter(n => n._id !== id);
+  paperPendingDeletes.add(id);
+  renderPaper();
+  try {
+    await fbDelete('/rollingPaper/notes/' + encodeURIComponent(member) + '/' + encodeURIComponent(id) + '.json');
+  } catch (e) {
+    paperPendingDeletes.delete(id);
+    paperNotes[member] = prev;
+    lastPaperSig = null;
+    renderPaper();
+    setSyncStatus(false);
+    window.alert('쪽지를 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return;
+  }
+  paperPendingDeletes.delete(id);
+  lastPaperSig = null;
+  syncNow();
+  await waitSyncIdle(3000);
+}
+
+async function setPaperReveal(targetMember, value) {
+  if (paperRevealBusy) return;
+  if (targetMember && PAPER_MEMBERS.indexOf(targetMember) === -1) return;
+  paperRevealBusy = true;
+  const before = Object.assign({}, paperRevealed);
+  const body = {};
+  if (targetMember) {
+    paperRevealed[targetMember] = !!value;
+    body[targetMember] = !!value;
+  } else {
+    PAPER_MEMBERS.forEach(m => { paperRevealed[m] = !!value; body[m] = !!value; });
+  }
+  renderPaper();
+  try {
+    await fbPatch('/rollingPaper/revealed.json', body);
+  } catch (e) {
+    paperRevealed = before;
+    paperRevealBusy = false;
+    lastPaperSig = null;
+    renderPaper();
+    setSyncStatus(false);
+    window.alert('공개 상태를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return;
+  }
+  syncNow();
+  await waitSyncIdle(3000);
+  paperRevealBusy = false;
+  lastPaperSig = null;
+  renderPaper();
+}
+
+async function waitSyncIdle(maxMs) {
+  const start = Date.now();
+  while ((syncBusy || syncQueued) && Date.now() - start < (maxMs || 3000)) {
+    await new Promise(resolve => setTimeout(resolve, 80));
+  }
+}
+
+(function initRollingPaper() {
+  const memberGrid = document.getElementById('paper-member-grid');
+  if (memberGrid) {
+    memberGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-paper-member]');
+      if (btn) openPaperMember(btn.dataset.paperMember);
+    });
+  }
+  const switchRow = document.getElementById('paper-switch-row');
+  if (switchRow) {
+    switchRow.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-paper-switch]');
+      if (btn) openPaperMember(btn.dataset.paperSwitch);
+    });
+  }
+  const backBtn = document.getElementById('paper-back-btn');
+  if (backBtn) backBtn.addEventListener('click', closePaperBoard);
+
+  const senderWrap = document.getElementById('paper-sender-btns');
+  if (senderWrap) {
+    senderWrap.addEventListener('click', (e) => {
+      const customBtn = e.target.closest('[data-paper-sender-custom]');
+      if (customBtn) {
+        paperSenderIsCustom = true;
+        paperSender = '';
+        hidePaperSenderMsg();
+        savePaperPrefs();
+        renderPaperSenderButtons();
+        const inp = document.getElementById('paper-sender-custom');
+        if (inp) inp.focus();
+        return;
+      }
+      const btn = e.target.closest('[data-paper-sender]');
+      if (!btn || btn.disabled) return;
+      paperSender = btn.dataset.paperSender;
+      paperSenderIsCustom = false;
+      hidePaperSenderMsg();
+      savePaperPrefs();
+      renderPaperSenderButtons();
+    });
+  }
+
+  const customInput = document.getElementById('paper-sender-custom');
+  if (customInput) {
+    customInput.addEventListener('input', () => {
+      paperSender = customInput.value;
+      paperSenderIsCustom = true;
+      hidePaperSenderMsg();
+      savePaperPrefs();
+      const customBtn = document.querySelector('#paper-sender-btns [data-paper-sender-custom]');
+      if (customBtn) customBtn.classList.add('selected');
+    });
+    customInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); submitPaperNote(); }
+    });
+  }
+
+  const colorRow = document.getElementById('paper-color-row');
+  if (colorRow) {
+    colorRow.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-paper-color]');
+      if (!btn) return;
+      const id = btn.dataset.paperColor;
+      if (!PAPER_COLORS.some(c => c.id === id)) return;
+      paperColor = id;
+      savePaperPrefs();
+      updatePaperColorUI();
+    });
+  }
+
+  const ta = document.getElementById('paper-text');
+  if (ta) {
+    ta.addEventListener('input', () => {
+      updatePaperCount();
+      hidePaperSubmitMsg();
+    });
+  }
+
+  const submitBtn = document.getElementById('paper-submit-btn');
+  if (submitBtn) submitBtn.addEventListener('click', submitPaperNote);
+
+  const globalBtn = document.getElementById('paper-global-toggle');
+  if (globalBtn) {
+    globalBtn.addEventListener('click', () => {
+      const allOpen = PAPER_MEMBERS.every(m => !!paperRevealed[m]);
+      setPaperReveal(null, !allOpen);
+    });
+  }
+  const memberToggle = document.getElementById('paper-member-toggle');
+  if (memberToggle) {
+    memberToggle.addEventListener('click', () => {
+      if (!paperCurrentMember) return;
+      setPaperReveal(paperCurrentMember, !paperRevealed[paperCurrentMember]);
+    });
+  }
+
+  const notesGrid = document.getElementById('paper-notes-grid');
+  if (notesGrid) {
+    notesGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-paper-del]');
+      if (!btn || !paperCurrentMember) return;
+      deletePaperNote(paperCurrentMember, btn.dataset.paperDel);
+    });
+  }
+
+  renderPaperColors();
+  updatePaperCount();
+  renderPaperSenderButtons();
+  renderPaper();
+})();
+
 /* ---------------- Firebase 실시간 동기화 (Realtime Database REST) ---------------- */
 const FB_URL = "https://darakbang-c035e-default-rtdb.firebaseio.com";
 const SYNC_INTERVAL_MS = 2500;
@@ -3497,6 +4681,14 @@ function fbPost(path, body) {
 
 function fbDelete(path) {
   return fbRequest(path, { method: 'DELETE' });
+}
+
+function fbPatch(path, body) {
+  return fbRequest(path, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
 }
 
 function escapeHtml(value) {
@@ -3573,6 +4765,36 @@ function applyRemote(data) {
     lastLiarSig = liarSig;
     liarState = normalizeLiar(liarObj);
     renderLiarStage();
+  }
+
+  // 5) 롤링페이퍼 — 쪽지/공개 상태가 실제로 바뀐 경우에만 다시 그림
+  //    (작성 중인 입력칸은 stage 밖의 정적 DOM이라 폴링이 지우지 않는다)
+  const paperObj = data.rollingPaper && typeof data.rollingPaper === 'object' ? data.rollingPaper : {};
+  const paperRawNotes = paperObj.notes && typeof paperObj.notes === 'object' ? paperObj.notes : {};
+  const nextPaperNotes = {};
+  PAPER_MEMBERS.forEach(m => {
+    nextPaperNotes[m] = remoteToSortedList(paperRawNotes[m])
+      .filter(n => !paperPendingDeletes.has(n._id))
+      .map(n => ({
+        _id: n._id,
+        from: typeof n.from === 'string' ? n.from.slice(0, 20) : '',
+        text: typeof n.text === 'string' ? n.text : '',
+        color: typeof n.color === 'string' ? n.color : 'yellow',
+        tilt: Number(n.tilt) || 0,
+        createdAt: Number(n.createdAt) || 0
+      }));
+  });
+  const nextPaperRevealed = {};
+  PAPER_MEMBERS.forEach(m => {
+    if (paperRevealBusy) nextPaperRevealed[m] = !!paperRevealed[m];
+    else nextPaperRevealed[m] = !!(paperObj.revealed && paperObj.revealed[m] === true);
+  });
+  const paperSig = JSON.stringify({ n: nextPaperNotes, r: nextPaperRevealed });
+  if (paperSig !== lastPaperSig) {
+    lastPaperSig = paperSig;
+    paperNotes = nextPaperNotes;
+    paperRevealed = nextPaperRevealed;
+    renderPaper();
   }
 }
 
